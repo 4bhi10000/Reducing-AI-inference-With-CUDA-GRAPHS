@@ -375,21 +375,3 @@ organized by stage.
   `11_batch_size_1024_and_raw_results_saved.png`   Batch size 1024 results and raw CSV
                                                    save confirmation.
   ------------------------------------------------------------------------------------
-
-> Add screenshots of the final summary output and generated graphs to
-> the evidence folder if they are captured separately. Do not rename or
-> reference evidence files that are not actually present.
-
-## Reproducibility and Notes
-
--   Use the same PyTorch version, CUDA-enabled environment, model, input
-    shape and benchmark settings when reproducing the reported run.
--   Do not upload the `venv/` directory; recreate it using the setup
-    commands.
--   The reported values are specific to this MLP, GPU, software stack
-    and benchmark procedure.
--   The monitoring results are system-level samples, not isolated
-    comparisons between execution methods.
--   The benchmark's latency results are measurements from the reported
-    run and may vary with system load, clocks, background processes and
-    thermal conditions.
