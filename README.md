@@ -259,11 +259,3 @@ The experiment compared normal PyTorch CUDA inference with CUDA Graph capture an
 5. **Tail latency:** Measure P90, P95 and P99 latency under realistic inference conditions.
 6. **Energy analysis:** Measure energy per inference under controlled power-monitoring conditions.
 7. **More batch sizes and input shapes:** Explore a wider range of workload configurations.
-
-## Reproducibility Notes
-
-- Use the same PyTorch version, CUDA-enabled environment, model, input shape and benchmark settings to reproduce the reported run.
-- Do not upload `venv/`; recreate it using the setup commands.
-- Results are specific to this MLP, GPU, software stack and benchmark procedure.
-- GPU monitoring values are system-level samples, not isolated comparisons between execution methods.
-- Measurements may vary with system load, GPU clocks, background processes and thermal conditions.
