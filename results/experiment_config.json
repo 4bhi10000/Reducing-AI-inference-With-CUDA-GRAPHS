@@ -1,0 +1,21 @@
+{
+    "project": "Reducing AI Inference Overhead with CUDA Graphs",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "pytorch": "2.11.0+cu130",
+    "cuda_runtime": "13.0",
+    "model": "MLP: 512 -> 512 -> 512 -> 512 -> 10",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "warmup_iterations": 50,
+    "benchmark_iterations": 500,
+    "trials": 7,
+    "measurement_methods": [
+        "CUDA Events",
+        "Wall Clock"
+    ]
+}
