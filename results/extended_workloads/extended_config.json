@@ -1,0 +1,7 @@
+{
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "total_configs_evaluated": 156,
+    "skipped_configs": 0
+}

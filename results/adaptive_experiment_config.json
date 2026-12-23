@@ -1,0 +1,25 @@
+{
+    "experiment": "Workload-dependent CUDA execution selection",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "model": "MLP: 512 -> 512 -> 512 -> 512 -> 10",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "expected_repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "timed_trials": 7,
+    "capture_trials": 5,
+    "selection_basis": "Median end-to-end wall time: normal execution vs capture setup + graph replay",
+    "input_transfer_included": false
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "observation_id": "rtx5060ti:dfit:mlp_baseline:b1:n100:r0",
+    "variant": "mlp_baseline",
+    "batch": 1,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:mlp_baseline:b16:n100:r0",
+    "variant": "mlp_baseline",
+    "batch": 16,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:mlp_baseline:b64:n100:r0",
+    "variant": "mlp_baseline",
+    "batch": 64,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:cnn_baseline:b1:n100:r0",
+    "variant": "cnn_baseline",
+    "batch": 1,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:cnn_baseline:b16:n100:r0",
+    "variant": "cnn_baseline",
+    "batch": 16,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:cnn_baseline:b64:n100:r0",
+    "variant": "cnn_baseline",
+    "batch": 64,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:transformer_baseline:b1:n100:r0",
+    "variant": "transformer_baseline",
+    "batch": 1,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:transformer_baseline:b16:n100:r0",
+    "variant": "transformer_baseline",
+    "batch": 16,
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  {
+    "observation_id": "rtx5060ti:dfit:transformer_baseline:b64:n100:r0",
+    "variant": "transformer_baseline",
+    "batch": 64,
+    "max_abs_diff": 0.0,
+    "passed": true
+  }
+]

@@ -1,0 +1,18 @@
+# Python & pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Live dashboard runs (ephemeral local demonstrations)
+results/v5/dashboard_runs/

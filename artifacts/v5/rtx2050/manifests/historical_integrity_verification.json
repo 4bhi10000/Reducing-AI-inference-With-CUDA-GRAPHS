@@ -1,0 +1,10 @@
+{
+  "status": "VERIFIED",
+  "historical_baseline_files_checked": 108,
+  "historical_mismatches": 0,
+  "historical_missing": 0,
+  "rtx5060ti_manifest_entries_checked": 18,
+  "rtx5060ti_mismatches": 0,
+  "rtx5060ti_missing": 0,
+  "frozen_rtx2050_profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3"
+}

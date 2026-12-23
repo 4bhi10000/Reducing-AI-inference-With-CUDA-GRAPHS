@@ -1,0 +1,25 @@
+{
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "nvidia_smi_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_memory": "16311 MiB",
+    "total_vram_mb": 16311,
+    "compute_capability": "12.0",
+    "nvidia_driver": "610.88",
+    "cuda_driver_version": "13.3",
+    "cuda_runtime": "13.0",
+    "idle_temperature_c": "52",
+    "python_version": "3.12.10",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "hardware_profile": {
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "compute_capability": "12.0",
+        "total_vram_mb": 16311,
+        "pytorch_version": "2.14.1+cu130",
+        "cuda_runtime_version": "13.0",
+        "device_index": 0,
+        "device_type": "cuda",
+        "slug": "rtx5060ti",
+        "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    }
+}

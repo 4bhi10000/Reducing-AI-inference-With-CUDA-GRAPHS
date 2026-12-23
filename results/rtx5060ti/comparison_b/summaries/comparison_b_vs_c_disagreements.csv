@@ -1,0 +1,15 @@
+eval_group,family,variant_name,batch_size,expected_replays,selected_strategy_B,decision_correct_B,miss_type_B,actual_faster_strategy_B,regret_ms_B,selected_strategy_C,decision_correct_C,miss_type_C,actual_faster_strategy_C,regret_ms_C
+previously_calibrated,mlp,mlp_baseline,1,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.7471999851986766,Normal CUDA,False,conservative_miss,CUDA Graph,0.16040000036809943
+previously_calibrated,mlp,mlp_baseline,16,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.9564000065438449,Normal CUDA,True,correct,Normal CUDA,0.0
+previously_calibrated,mlp,mlp_baseline,16,100,CUDA Graph,True,correct,CUDA Graph,0.0,Normal CUDA,False,conservative_miss,CUDA Graph,4.788700000062818
+previously_calibrated,mlp,mlp_baseline,64,10,CUDA Graph,True,correct,CUDA Graph,0.0,Normal CUDA,True,correct,Normal CUDA,0.0
+unseen_config_known_arch,mlp,mlp_baseline,4,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.7478000188712031,Normal CUDA,True,correct,Normal CUDA,0.0
+unseen_config_known_arch,mlp,mlp_baseline,32,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.42669998947530985,Normal CUDA,True,correct,Normal CUDA,0.0
+unseen_config_known_arch,mlp,mlp_baseline,128,10,CUDA Graph,False,harmful_miss,Normal CUDA,1.0456000018166378,Normal CUDA,True,correct,Normal CUDA,0.0
+new_architecture_in_family,mlp,mlp_deep,1,10,CUDA Graph,True,correct,CUDA Graph,0.0,Normal CUDA,False,conservative_miss,CUDA Graph,0.4515999999057385
+new_architecture_in_family,mlp,mlp_deep,16,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.28619999648071826,Normal CUDA,True,correct,Normal CUDA,0.0
+new_architecture_in_family,mlp,mlp_deep,64,10,CUDA Graph,True,correct,CUDA Graph,0.0,Normal CUDA,False,conservative_miss,CUDA Graph,0.4210000001876324
+new_architecture_in_family,mlp,mlp_wide,16,10,CUDA Graph,False,harmful_miss,Normal CUDA,1.6562000091653317,Normal CUDA,True,correct,Normal CUDA,0.0
+previously_calibrated,cnn,cnn_baseline,16,10,CUDA Graph,False,harmful_miss,Normal CUDA,0.2700000040931627,Normal CUDA,False,conservative_miss,CUDA Graph,0.8417999997618608
+previously_calibrated,cnn,cnn_baseline,64,100,Normal CUDA,False,conservative_miss,CUDA Graph,16.751899995142594,CUDA Graph,True,correct,CUDA Graph,0.0
+unseen_config_known_arch,cnn,cnn_baseline,128,1000,Normal CUDA,False,conservative_miss,CUDA Graph,44.87709999375511,CUDA Graph,True,correct,CUDA Graph,0.0

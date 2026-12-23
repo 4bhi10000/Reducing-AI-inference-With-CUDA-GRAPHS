@@ -1,0 +1,33 @@
+{
+    "workload": "cnn",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "hardware_profile": {
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "compute_capability": "12.0",
+        "total_vram_mb": 16311,
+        "pytorch_version": "2.14.1+cu130",
+        "cuda_runtime_version": "13.0",
+        "device_index": 0,
+        "device_type": "cuda",
+        "slug": "rtx5060ti",
+        "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "python_version": "3.12.10",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256
+    ],
+    "repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "trials": 7,
+    "decision_accuracy_pct": 87.5
+}

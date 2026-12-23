@@ -1,0 +1,10 @@
+eval_group,family,configs,correct,accuracy_pct,conservative_misses,harmful_misses,mean_actual_speedup
+new_architecture_in_family,cnn,24,18,75.0,0,6,2.606326029305224
+new_architecture_in_family,mlp,24,24,100.0,0,0,3.3375100141149106
+new_architecture_in_family,transformer,36,29,80.55555555555556,0,7,3.1450803318425127
+previously_calibrated,cnn,12,9,75.0,3,0,3.698427397451295
+previously_calibrated,mlp,12,12,100.0,0,0,4.247815962050213
+previously_calibrated,transformer,12,11,91.66666666666666,1,0,2.9010284414871594
+unseen_config_known_arch,cnn,12,12,100.0,0,0,2.3554593393493137
+unseen_config_known_arch,mlp,12,12,100.0,0,0,3.5403388705374934
+unseen_config_known_arch,transformer,12,11,91.66666666666666,1,0,2.512325088202351

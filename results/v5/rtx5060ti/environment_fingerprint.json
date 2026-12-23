@@ -1,0 +1,22 @@
+{
+    "timestamp_utc": "2026-12-20T03:50:03.840303+00:00",
+    "python_executable": "C:\\Users\\admin\\Desktop\\CUDA-GPU-Environment\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "cudnn_version": 92400,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "compute_capability": "12.0",
+    "total_vram_bytes": 17102864384,
+    "total_vram_mb": 16311,
+    "multi_processor_count": 36,
+    "device_count": 1,
+    "nvidia_driver_version": "610.88",
+    "cuda_driver_version": "13.3",
+    "idle_snapshot": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 610.88, 50, 0 %, 1198 MiB, 29.23 W, 2610 MHz, 14001 MHz",
+    "git_head": "ref: refs/heads/main",
+    "git_commit": "f4717268db5169a8be4983fe6cde46a876ad89e9",
+    "git_status": "unavailable (git not installed in PATH)"
+}

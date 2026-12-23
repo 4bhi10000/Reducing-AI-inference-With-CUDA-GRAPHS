@@ -1,0 +1,23 @@
+{
+    "experiment": "Adaptive CUDA execution selection \u2014 Version 4.1 (Shared Calibration)",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "shared_calibration_calls": 20,
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "expected_repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "b256_study_sessions": 5,
+    "b256_study_trials_per_session": 10,
+    "seed": 42
+}

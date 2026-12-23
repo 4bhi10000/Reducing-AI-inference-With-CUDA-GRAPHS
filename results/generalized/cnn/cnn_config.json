@@ -1,0 +1,21 @@
+{
+    "workload": "cnn",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256
+    ],
+    "repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "trials": 7,
+    "decision_accuracy_pct": 93.75
+}

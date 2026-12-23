@@ -1,0 +1,6 @@
+batch_size,normal_fitted_ms_per_rep,graph_with_update_fitted_ms_per_rep,input_update_fitted_ms_per_rep,graph_preparation_median_ms,estimated_break_even_repetitions,interpretation
+1,0.6011229477174067,0.05954048982216494,0.027764553683914225,3.8226000015129102,2.4838808074365377,Estimated from linear fit to measured wall-clock totals (includes input update)
+16,0.6494672847165158,0.06647252034171797,0.03028947967841046,4.119899998840992,9.037022268649276,Estimated from linear fit to measured wall-clock totals (includes input update)
+64,0.7013236164430028,0.10817563464781242,0.029165641608097332,3.5570000000006985,4.51787010215764,Estimated from linear fit to measured wall-clock totals (includes input update)
+256,0.718079398435726,0.19845832411279715,0.028518692889093943,3.7386999993032077,2.56301591615511,Estimated from linear fit to measured wall-clock totals (includes input update)
+1024,0.5930800145615158,0.6210331662322582,0.04286337275186135,3.998499998488114,,No graph break-even predicted by fitted slopes

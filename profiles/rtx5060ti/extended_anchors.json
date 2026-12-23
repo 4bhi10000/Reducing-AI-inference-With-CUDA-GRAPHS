@@ -1,0 +1,95 @@
+{
+    "schema_version": 1,
+    "min_improvement_pct": 5.0,
+    "hardware_profile": {
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "compute_capability": "12.0",
+        "total_vram_mb": 16311,
+        "pytorch_version": "2.14.1+cu130",
+        "cuda_runtime_version": "13.0",
+        "device_index": 0,
+        "device_type": "cuda",
+        "slug": "rtx5060ti",
+        "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "anchors": {
+        "cnn": [
+            {
+                "batch_size": 1,
+                "l_normal_ms": 0.37956400000439316,
+                "l_graph_ms": 0.048260000003210735,
+                "c_setup_ms": 2.3783999999977823,
+                "parameter_count": 102154,
+                "input_elements": 3072
+            },
+            {
+                "batch_size": 16,
+                "l_normal_ms": 0.46363399999791,
+                "l_graph_ms": 0.07915800000773743,
+                "c_setup_ms": 2.953800000341289,
+                "parameter_count": 102154,
+                "input_elements": 49152
+            },
+            {
+                "batch_size": 64,
+                "l_normal_ms": 0.39941799999724026,
+                "l_graph_ms": 0.21330200000193145,
+                "c_setup_ms": 2.5590999998712505,
+                "parameter_count": 102154,
+                "input_elements": 196608
+            }
+        ],
+        "mlp": [
+            {
+                "batch_size": 1,
+                "l_normal_ms": 0.1467140000022482,
+                "l_graph_ms": 0.027789999994638492,
+                "c_setup_ms": 1.7480999999861524,
+                "parameter_count": 793098,
+                "input_elements": 512
+            },
+            {
+                "batch_size": 16,
+                "l_normal_ms": 0.10266000000228814,
+                "l_graph_ms": 0.030227999995986465,
+                "c_setup_ms": 2.0603999996637867,
+                "parameter_count": 793098,
+                "input_elements": 8192
+            },
+            {
+                "batch_size": 64,
+                "l_normal_ms": 0.14689800000269315,
+                "l_graph_ms": 0.03489400000034948,
+                "c_setup_ms": 2.000399999815272,
+                "parameter_count": 793098,
+                "input_elements": 32768
+            }
+        ],
+        "transformer": [
+            {
+                "batch_size": 1,
+                "l_normal_ms": 0.7761199999913515,
+                "l_graph_ms": 0.09065799999916635,
+                "c_setup_ms": 2.170199999909528,
+                "parameter_count": 402698,
+                "input_elements": 64
+            },
+            {
+                "batch_size": 16,
+                "l_normal_ms": 0.6046940000032919,
+                "l_graph_ms": 0.180662000002485,
+                "c_setup_ms": 2.2046999997655803,
+                "parameter_count": 402698,
+                "input_elements": 1024
+            },
+            {
+                "batch_size": 64,
+                "l_normal_ms": 0.5493480000041018,
+                "l_graph_ms": 0.43194799999582756,
+                "c_setup_ms": 2.1801999996569066,
+                "parameter_count": 402698,
+                "input_elements": 4096
+            }
+        ]
+    }
+}

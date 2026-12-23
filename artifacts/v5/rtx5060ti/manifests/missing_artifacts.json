@@ -1,0 +1,7 @@
+{
+  "missing_count": 2,
+  "missing_items": [
+    "scratch/generate_stage4c4_analysis.py (Stage 4C-4 graph-generation script from college PC; not present in synced workspace)",
+    "scratch/run_stage4c3_deval.py (Stage 4C-3 evaluation runner from college PC; not present in synced workspace)"
+  ]
+}

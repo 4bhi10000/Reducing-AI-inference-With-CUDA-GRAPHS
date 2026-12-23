@@ -1,0 +1,305 @@
+{
+  "start_utc": "2026-12-20T04:24:49.343630+00:00",
+  "end_utc": "2026-12-20T04:25:35.268834+00:00",
+  "frozen_profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+  "deval_manifest_sha256": "DCD4B1B4F59D63D72EBACC3A3092072150E3AD02BCC2C46902CA7076CCC35351",
+  "completed_configs": 36,
+  "failed_configs": 0,
+  "overall": {
+    "configs": 36,
+    "correct": 24,
+    "accuracy_pct": 66.67,
+    "correct_graph": 10,
+    "correct_normal": 14,
+    "harmful_graph": 0,
+    "conservative_normal": 12,
+    "confident_graph_harmful": 0,
+    "effectively_tied_lt1pct": 1,
+    "graph_selection_rate_pct": 27.78,
+    "actual_graph_win_rate_pct": 61.11,
+    "normal_fallback_rate_pct": 72.22,
+    "total_regret_ms": 217.3509,
+    "mean_regret_ms": 6.0375,
+    "max_regret_ms": 59.4553,
+    "confidence_distribution": {
+      "HIGH": 24,
+      "LOW": 12
+    }
+  },
+  "by_architecture": {
+    "mlp_baseline": {
+      "configs": 12,
+      "correct": 7,
+      "accuracy_pct": 58.33,
+      "correct_graph": 2,
+      "correct_normal": 5,
+      "harmful_graph": 0,
+      "conservative_normal": 5,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 1,
+      "graph_selection_rate_pct": 16.67,
+      "actual_graph_win_rate_pct": 58.33,
+      "normal_fallback_rate_pct": 83.33,
+      "total_regret_ms": 82.6377,
+      "mean_regret_ms": 6.8865,
+      "max_regret_ms": 59.4553,
+      "confidence_distribution": {
+        "HIGH": 8,
+        "LOW": 4
+      }
+    },
+    "cnn_baseline": {
+      "configs": 12,
+      "correct": 8,
+      "accuracy_pct": 66.67,
+      "correct_graph": 3,
+      "correct_normal": 5,
+      "harmful_graph": 0,
+      "conservative_normal": 4,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 25.0,
+      "actual_graph_win_rate_pct": 58.33,
+      "normal_fallback_rate_pct": 75.0,
+      "total_regret_ms": 80.9203,
+      "mean_regret_ms": 6.7434,
+      "max_regret_ms": 55.8276,
+      "confidence_distribution": {
+        "HIGH": 8,
+        "LOW": 4
+      }
+    },
+    "transformer_baseline": {
+      "configs": 12,
+      "correct": 9,
+      "accuracy_pct": 75.0,
+      "correct_graph": 5,
+      "correct_normal": 4,
+      "harmful_graph": 0,
+      "conservative_normal": 3,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 41.67,
+      "actual_graph_win_rate_pct": 66.67,
+      "normal_fallback_rate_pct": 58.33,
+      "total_regret_ms": 53.7929,
+      "mean_regret_ms": 4.4827,
+      "max_regret_ms": 49.3625,
+      "confidence_distribution": {
+        "HIGH": 8,
+        "LOW": 4
+      }
+    }
+  },
+  "by_batch_size": {
+    "4": {
+      "configs": 12,
+      "correct": 10,
+      "accuracy_pct": 83.33,
+      "correct_graph": 6,
+      "correct_normal": 4,
+      "harmful_graph": 0,
+      "conservative_normal": 2,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 50.0,
+      "actual_graph_win_rate_pct": 66.67,
+      "normal_fallback_rate_pct": 50.0,
+      "total_regret_ms": 9.3566,
+      "mean_regret_ms": 0.7797,
+      "max_regret_ms": 8.6531,
+      "confidence_distribution": {
+        "HIGH": 12
+      }
+    },
+    "32": {
+      "configs": 12,
+      "correct": 8,
+      "accuracy_pct": 66.67,
+      "correct_graph": 4,
+      "correct_normal": 4,
+      "harmful_graph": 0,
+      "conservative_normal": 4,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 1,
+      "graph_selection_rate_pct": 33.33,
+      "actual_graph_win_rate_pct": 66.67,
+      "normal_fallback_rate_pct": 66.67,
+      "total_regret_ms": 32.7769,
+      "mean_regret_ms": 2.7314,
+      "max_regret_ms": 21.6533,
+      "confidence_distribution": {
+        "HIGH": 12
+      }
+    },
+    "128": {
+      "configs": 12,
+      "correct": 6,
+      "accuracy_pct": 50.0,
+      "correct_graph": 0,
+      "correct_normal": 6,
+      "harmful_graph": 0,
+      "conservative_normal": 6,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 0.0,
+      "actual_graph_win_rate_pct": 50.0,
+      "normal_fallback_rate_pct": 100.0,
+      "total_regret_ms": 175.2174,
+      "mean_regret_ms": 14.6014,
+      "max_regret_ms": 59.4553,
+      "confidence_distribution": {
+        "LOW": 12
+      }
+    }
+  },
+  "by_replay_count": {
+    "1": {
+      "configs": 9,
+      "correct": 9,
+      "accuracy_pct": 100.0,
+      "correct_graph": 0,
+      "correct_normal": 9,
+      "harmful_graph": 0,
+      "conservative_normal": 0,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 0.0,
+      "actual_graph_win_rate_pct": 0.0,
+      "normal_fallback_rate_pct": 100.0,
+      "total_regret_ms": 0.0,
+      "mean_regret_ms": 0.0,
+      "max_regret_ms": 0.0,
+      "confidence_distribution": {
+        "HIGH": 6,
+        "LOW": 3
+      }
+    },
+    "10": {
+      "configs": 9,
+      "correct": 6,
+      "accuracy_pct": 66.67,
+      "correct_graph": 1,
+      "correct_normal": 5,
+      "harmful_graph": 0,
+      "conservative_normal": 3,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 1,
+      "graph_selection_rate_pct": 11.11,
+      "actual_graph_win_rate_pct": 44.44,
+      "normal_fallback_rate_pct": 88.89,
+      "total_regret_ms": 2.4601,
+      "mean_regret_ms": 0.2733,
+      "max_regret_ms": 1.7538,
+      "confidence_distribution": {
+        "HIGH": 6,
+        "LOW": 3
+      }
+    },
+    "100": {
+      "configs": 9,
+      "correct": 3,
+      "accuracy_pct": 33.33,
+      "correct_graph": 3,
+      "correct_normal": 0,
+      "harmful_graph": 0,
+      "conservative_normal": 6,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 33.33,
+      "actual_graph_win_rate_pct": 100.0,
+      "normal_fallback_rate_pct": 66.67,
+      "total_regret_ms": 50.2454,
+      "mean_regret_ms": 5.5828,
+      "max_regret_ms": 21.6533,
+      "confidence_distribution": {
+        "HIGH": 6,
+        "LOW": 3
+      }
+    },
+    "1000": {
+      "configs": 9,
+      "correct": 6,
+      "accuracy_pct": 66.67,
+      "correct_graph": 6,
+      "correct_normal": 0,
+      "harmful_graph": 0,
+      "conservative_normal": 3,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 66.67,
+      "actual_graph_win_rate_pct": 100.0,
+      "normal_fallback_rate_pct": 33.33,
+      "total_regret_ms": 164.6454,
+      "mean_regret_ms": 18.2939,
+      "max_regret_ms": 59.4553,
+      "confidence_distribution": {
+        "HIGH": 6,
+        "LOW": 3
+      }
+    }
+  },
+  "by_confidence": {
+    "HIGH": {
+      "configs": 24,
+      "correct": 18,
+      "accuracy_pct": 75.0,
+      "correct_graph": 10,
+      "correct_normal": 8,
+      "harmful_graph": 0,
+      "conservative_normal": 6,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 1,
+      "graph_selection_rate_pct": 41.67,
+      "actual_graph_win_rate_pct": 66.67,
+      "normal_fallback_rate_pct": 58.33,
+      "total_regret_ms": 42.1335,
+      "mean_regret_ms": 1.7556,
+      "max_regret_ms": 21.6533,
+      "confidence_distribution": {
+        "HIGH": 24
+      }
+    },
+    "LOW": {
+      "configs": 12,
+      "correct": 6,
+      "accuracy_pct": 50.0,
+      "correct_graph": 0,
+      "correct_normal": 6,
+      "harmful_graph": 0,
+      "conservative_normal": 6,
+      "confident_graph_harmful": 0,
+      "effectively_tied_lt1pct": 0,
+      "graph_selection_rate_pct": 0.0,
+      "actual_graph_win_rate_pct": 50.0,
+      "normal_fallback_rate_pct": 100.0,
+      "total_regret_ms": 175.2174,
+      "mean_regret_ms": 14.6014,
+      "max_regret_ms": 59.4553,
+      "confidence_distribution": {
+        "LOW": 12
+      }
+    }
+  },
+  "telemetry_summary": {
+    "samples": 43,
+    "temp_c_min_mean_max": [
+      48.0,
+      60.4,
+      71.0
+    ],
+    "util_gpu_mean_max": [
+      62.9,
+      100.0
+    ],
+    "mem_used_mib_min_max": [
+      1179.0,
+      1470.0
+    ],
+    "power_w_mean_max": [
+      108.7,
+      180.98
+    ]
+  },
+  "frozen_profile_unchanged_after": true
+}

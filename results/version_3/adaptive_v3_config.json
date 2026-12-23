@@ -1,0 +1,42 @@
+{
+    "experiment": "Adaptive CUDA execution selection \u2014 Version 3 (Dynamic Inputs, 3 Strategies)",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "gpu_vram_gb": 4.0,
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "model": "MLP:512->512->512->512->10",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "expected_repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "timing_trials": 15,
+    "graph_preparation_trials": 15,
+    "input_pool_size": 8,
+    "min_improvement_pct": 5.0,
+    "input_transfer_included": false,
+    "dynamic_input_update_included": true,
+    "strategies": [
+        "Always Normal CUDA",
+        "Always CUDA Graph",
+        "Adaptive CUDA Selection"
+    ],
+    "statistics": [
+        "median",
+        "mean",
+        "sample standard deviation",
+        "P95",
+        "min",
+        "max"
+    ],
+    "seed": 42
+}

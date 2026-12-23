@@ -1,0 +1,40 @@
+{
+    "experiment": "Adaptive CUDA execution selection \u2014 Version 2",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "model": "MLP: 512 -> 512 -> 512 -> 512 -> 10",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "expected_repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "timing_trials": 15,
+    "graph_preparation_trials": 15,
+    "statistics": [
+        "median",
+        "mean",
+        "sample standard deviation",
+        "P95",
+        "min",
+        "max"
+    ],
+    "timing_methods": {
+        "wall_clock": "Host-observed end-to-end duration with CUDA synchronization",
+        "cuda_events": "GPU event interval; excludes full Python dispatch overhead",
+        "graph_preparation": "Host-observed graph object creation, capture, one replay, and synchronization"
+    },
+    "selection_rule": "Compare median normal wall time with median graph replay wall time plus median graph preparation time",
+    "input_transfer_included": false,
+    "dynamic_input_update_included": false,
+    "seed": 42
+}

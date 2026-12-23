@@ -1,0 +1,322 @@
+{
+    "experiment_id": "comparison_b_rtx2050_to_rtx5060ti",
+    "status": "prepared_schema_validated_pending_execution_approval",
+    "schema_compatibility_status": "validated",
+    "execution_permitted": false,
+    "comparison_definitions": {
+        "comparison_a": "RTX 2050 locally calibrated and evaluated on RTX 2050 (historical read-only baseline).",
+        "comparison_b": "RTX 2050 calibrated anchors transferred to RTX 5060 Ti without target recalibration.",
+        "comparison_c": "RTX 5060 Ti locally calibrated and evaluated on RTX 5060 Ti (completed; isolated under results/rtx5060ti/generalized/ and results/rtx5060ti/extended_workloads/)."
+    },
+    "calibration": {
+        "source_calibration_gpu": "NVIDIA GeForce RTX 2050",
+        "target_evaluation_gpu": "NVIDIA GeForce RTX 5060 Ti",
+        "calibration_type": "transferred_no_target_recalibration",
+        "target_recalibration": false,
+        "uses_target_calibration_anchors": false,
+        "allow_transfer": true,
+        "selector_parameter_name": "allow_transfer",
+        "cli_flag": "--allow-transfer",
+        "register_anchors": false,
+        "use_selector_for_calibrated": true,
+        "source_anchor_count": 9,
+        "source_architectures": [
+            "mlp_baseline",
+            "cnn_baseline",
+            "transformer_baseline"
+        ],
+        "source_families": [
+            "mlp",
+            "cnn",
+            "transformer"
+        ],
+        "source_batch_sizes": [
+            1,
+            16,
+            64
+        ],
+        "source_profile_zip": "rtx2050.zip",
+        "source_profile_zip_sha256": "abc08df99ba6c6c4379d1b8b055f9a481ffc1550d70af555930d18d11127d410",
+        "source_profile_json_path": "profiles/rtx2050/extended_anchors_v1.json",
+        "source_profile_json_sha256": "40fe79ef65b15638515dc28b0ba05ecc097cf589f217e158717b63f65eef6f85",
+        "source_profile_raw_json_path": "profiles/rtx2050/extended_anchors.json",
+        "source_profile_raw_json_sha256": "7427f0d7bfbc6ce160c5586df9efa8cea51f573eaa6ad8b753dcba14f6bf068d",
+        "source_profile_csv_path": "profiles/rtx2050/extended_anchors.csv",
+        "source_profile_csv_sha256": "e6e47db912b9a5767ace2d5216c762344ea600a555a44e97ae5ecb4c417cdcee",
+        "source_profile_created_utc": "2026-12-19T11:12:08.934229+00:00",
+        "source_profile_type": "newly_collected_rtx2050_anchor_profile",
+        "source_hardware_fingerprint_original": {
+            "gpu_name": "NVIDIA GeForce RTX 2050",
+            "compute_capability": [
+                8,
+                6
+            ],
+            "total_vram_bytes": 4294443008,
+            "driver_version": "581.29",
+            "cuda_runtime": "13.0",
+            "pytorch_version": "2.14.1+cu130",
+            "python_version": "3.14.7"
+        },
+        "source_hardware_fingerprint_mapped": {
+            "gpu_name": "NVIDIA GeForce RTX 2050",
+            "compute_capability": "8.6",
+            "total_vram_mb": 4096,
+            "pytorch_version": "2.14.1+cu130",
+            "cuda_runtime_version": "13.0",
+            "device_index": null,
+            "device_type": "cuda"
+        },
+        "source_methodology": {
+            "warmup_iterations": 50,
+            "post_capture_warmup_replays": 3,
+            "calibration_trials": 7,
+            "expected_replays_calibration": 100,
+            "synchronization": "torch.cuda.synchronize() before/after timed regions + CUDA event sync",
+            "timing": "wall-clock time.perf_counter() per-replay median over alternating trials",
+            "seed": 42
+        },
+        "source_anchors_original": [
+            {
+                "workload_type": "mlp",
+                "architecture": "mlp_baseline",
+                "model_signature": "MLP:512->512->512->512->10",
+                "batch_size": 1,
+                "expected_replays_calibration": 100,
+                "parameter_count": 793098,
+                "input_elements": 512,
+                "input_shape": [
+                    1,
+                    512
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 0.6603939999968134,
+                "l_graph_ms": 0.06634800000028918,
+                "c_setup_ms": 3.6253000002943736,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:11:59.143299+00:00"
+            },
+            {
+                "workload_type": "mlp",
+                "architecture": "mlp_baseline",
+                "model_signature": "MLP:512->512->512->512->10",
+                "batch_size": 16,
+                "expected_replays_calibration": 100,
+                "parameter_count": 793098,
+                "input_elements": 8192,
+                "input_shape": [
+                    16,
+                    512
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 0.9886619999997492,
+                "l_graph_ms": 0.09572799999659765,
+                "c_setup_ms": 3.6444000002120447,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:11:59.652398+00:00"
+            },
+            {
+                "workload_type": "mlp",
+                "architecture": "mlp_baseline",
+                "model_signature": "MLP:512->512->512->512->10",
+                "batch_size": 64,
+                "expected_replays_calibration": 100,
+                "parameter_count": 793098,
+                "input_elements": 32768,
+                "input_shape": [
+                    64,
+                    512
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 0.7588739999937388,
+                "l_graph_ms": 0.12887200000477605,
+                "c_setup_ms": 2.8812000000471016,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:00.017858+00:00"
+            },
+            {
+                "workload_type": "cnn",
+                "architecture": "cnn_baseline",
+                "model_signature": "CNN:3x32x32->C32->10",
+                "batch_size": 1,
+                "expected_replays_calibration": 100,
+                "parameter_count": 102154,
+                "input_elements": 3072,
+                "input_shape": [
+                    1,
+                    3,
+                    32,
+                    32
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 1.5976359999967826,
+                "l_graph_ms": 0.07707200000368175,
+                "c_setup_ms": 4.174199999852135,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:01.276564+00:00"
+            },
+            {
+                "workload_type": "cnn",
+                "architecture": "cnn_baseline",
+                "model_signature": "CNN:3x32x32->C32->10",
+                "batch_size": 16,
+                "expected_replays_calibration": 100,
+                "parameter_count": 102154,
+                "input_elements": 49152,
+                "input_shape": [
+                    16,
+                    3,
+                    32,
+                    32
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 1.8430519999947137,
+                "l_graph_ms": 0.3899299999920913,
+                "c_setup_ms": 5.8833000002778135,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:02.207232+00:00"
+            },
+            {
+                "workload_type": "cnn",
+                "architecture": "cnn_baseline",
+                "model_signature": "CNN:3x32x32->C32->10",
+                "batch_size": 64,
+                "expected_replays_calibration": 100,
+                "parameter_count": 102154,
+                "input_elements": 196608,
+                "input_shape": [
+                    64,
+                    3,
+                    32,
+                    32
+                ],
+                "dtype": "torch.float32",
+                "l_normal_ms": 1.7070739999962825,
+                "l_graph_ms": 1.6349999999965803,
+                "c_setup_ms": 10.61790000039764,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:03.598202+00:00"
+            },
+            {
+                "workload_type": "transformer",
+                "architecture": "transformer_baseline",
+                "model_signature": "Transformer:L2_D128_H4_S64->10",
+                "batch_size": 1,
+                "expected_replays_calibration": 100,
+                "parameter_count": 402698,
+                "input_elements": 64,
+                "input_shape": [
+                    1,
+                    64
+                ],
+                "dtype": "torch.int64",
+                "l_normal_ms": 2.8160579999985202,
+                "l_graph_ms": 0.13725200000408222,
+                "c_setup_ms": 4.0921999998317915,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:05.101380+00:00"
+            },
+            {
+                "workload_type": "transformer",
+                "architecture": "transformer_baseline",
+                "model_signature": "Transformer:L2_D128_H4_S64->10",
+                "batch_size": 16,
+                "expected_replays_calibration": 100,
+                "parameter_count": 402698,
+                "input_elements": 1024,
+                "input_shape": [
+                    16,
+                    64
+                ],
+                "dtype": "torch.int64",
+                "l_normal_ms": 2.9638400000021647,
+                "l_graph_ms": 0.7545840000057069,
+                "c_setup_ms": 5.843899999945279,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:06.567305+00:00"
+            },
+            {
+                "workload_type": "transformer",
+                "architecture": "transformer_baseline",
+                "model_signature": "Transformer:L2_D128_H4_S64->10",
+                "batch_size": 64,
+                "expected_replays_calibration": 100,
+                "parameter_count": 402698,
+                "input_elements": 4096,
+                "input_shape": [
+                    64,
+                    64
+                ],
+                "dtype": "torch.int64",
+                "l_normal_ms": 2.8455920000033075,
+                "l_graph_ms": 2.65460599999642,
+                "c_setup_ms": 6.106099999669823,
+                "warmup_iterations": 50,
+                "calibration_trials": 7,
+                "timestamp_utc": "2026-12-19T11:12:08.810793+00:00"
+            }
+        ]
+    },
+    "target_environment": {
+        "python_executable": "C:\\Users\\admin\\Desktop\\CUDA-GPU-Environment\\.venv\\Scripts\\python.exe",
+        "python_version": "3.12.10",
+        "pytorch_version": "2.14.1+cu130",
+        "cuda_runtime_version": "13.0",
+        "cudnn_version": 92400,
+        "nvidia_driver_version": "610.88",
+        "hardware_profile": {
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "compute_capability": "12.0",
+            "total_vram_mb": 16311,
+            "pytorch_version": "2.14.1+cu130",
+            "cuda_runtime_version": "13.0",
+            "device_index": 0,
+            "device_type": "cuda",
+            "slug": "rtx5060ti",
+            "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+        }
+    },
+    "benchmark_methodology": {
+        "runner": "benchmarks/run_extended_experiments.py",
+        "evaluation_groups": [
+            "previously_calibrated",
+            "unseen_config_known_arch",
+            "new_architecture_in_family"
+        ],
+        "anchor_batches": [
+            1,
+            16,
+            64
+        ],
+        "unseen_batches": [
+            4,
+            32,
+            128
+        ],
+        "expected_replays": [
+            1,
+            10,
+            100,
+            1000
+        ],
+        "warmup_iterations_eval": 30,
+        "measurement_trials": 7,
+        "seed": 42,
+        "min_improvement_pct": 5.0
+    },
+    "output_directories": {
+        "results_dir": "results/rtx5060ti/comparison_b",
+        "raw_dir": "results/rtx5060ti/comparison_b/raw",
+        "summaries_dir": "results/rtx5060ti/comparison_b/summaries",
+        "graphs_dir": "graphs/rtx5060ti/comparison_b",
+        "reports_dir": "reports/comparison_b"
+    },
+    "schema_compatibility_blockers": []
+}

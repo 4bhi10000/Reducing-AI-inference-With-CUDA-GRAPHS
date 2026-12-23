@@ -1,0 +1,101 @@
+{
+  "cnn_baseline:b4": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|cnn|CNN:3x32x32->C32->10|cnn_baseline|shape=[4, 3, 32, 32]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:24:49.630348+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "cnn_baseline:b32": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|cnn|CNN:3x32x32->C32->10|cnn_baseline|shape=[32, 3, 32, 32]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:24:53.433026+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "cnn_baseline:b128": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|cnn|CNN:3x32x32->C32->10|cnn_baseline|shape=[128, 3, 32, 32]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:24:57.337636+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "mlp_baseline:b4": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|mlp|MLP:512->512->512->512->10|mlp_baseline|shape=[4, 512]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:04.194375+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "mlp_baseline:b32": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|mlp|MLP:512->512->512->512->10|mlp_baseline|shape=[32, 512]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:05.288099+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "mlp_baseline:b128": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|mlp|MLP:512->512->512->512->10|mlp_baseline|shape=[128, 512]|dtype=torch.float32",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:06.824080+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "transformer_baseline:b4": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|transformer|Transformer:L2_D128_H4_S64->10|transformer_baseline|shape=[4, 64]|dtype=torch.int64",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:08.452582+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "transformer_baseline:b32": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|transformer|Transformer:L2_D128_H4_S64->10|transformer_baseline|shape=[32, 64]|dtype=torch.int64",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:15.034156+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  },
+  "transformer_baseline:b128": {
+    "workload_key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0|transformer|Transformer:L2_D128_H4_S64->10|transformer_baseline|shape=[128, 64]|dtype=torch.int64",
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "passed": true,
+    "validated_utc": "2026-12-20T04:25:22.398690+00:00",
+    "method": "eager_vs_graph_assert_close",
+    "error_message": null
+  }
+}

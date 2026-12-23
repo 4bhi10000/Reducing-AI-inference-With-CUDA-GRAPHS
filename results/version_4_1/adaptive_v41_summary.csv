@@ -1,0 +1,3 @@
+execution_scenario,total_configs,correct_decisions,accuracy_pct,conservative_misses,harmful_misses,mean_abs_speedup_error_pct,median_abs_speedup_error_pct,best_actual_speedup
+first_use,20,20,100.0,0,0,6.638971372068772,3.5996143704144012,7.847659816634521
+cached,20,17,85.0,3,0,7.890041778035953,6.518181885494899,8.105668368757128

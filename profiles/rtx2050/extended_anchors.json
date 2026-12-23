@@ -1,0 +1,213 @@
+{
+    "profile_type": "newly_collected_rtx2050_anchor_profile",
+    "created_utc": "2026-12-19T11:12:08.934229+00:00",
+    "hardware_fingerprint": {
+        "gpu_name": "NVIDIA GeForce RTX 2050",
+        "compute_capability": [
+            8,
+            6
+        ],
+        "total_vram_bytes": 4294443008,
+        "driver_version": "581.29",
+        "cuda_runtime": "13.0",
+        "pytorch_version": "2.14.1+cu130",
+        "python_version": "3.14.7"
+    },
+    "methodology": {
+        "warmup_iterations": 50,
+        "post_capture_warmup_replays": 3,
+        "calibration_trials": 7,
+        "expected_replays_calibration": 100,
+        "synchronization": "torch.cuda.synchronize() before/after timed regions + CUDA event sync",
+        "timing": "wall-clock time.perf_counter() per-replay median over alternating trials",
+        "seed": 42
+    },
+    "anchors": [
+        {
+            "workload_type": "mlp",
+            "architecture": "mlp_baseline",
+            "model_signature": "MLP:512->512->512->512->10",
+            "batch_size": 1,
+            "expected_replays_calibration": 100,
+            "parameter_count": 793098,
+            "input_elements": 512,
+            "input_shape": [
+                1,
+                512
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 0.6603939999968134,
+            "l_graph_ms": 0.06634800000028918,
+            "c_setup_ms": 3.6253000002943736,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:11:59.143299+00:00"
+        },
+        {
+            "workload_type": "mlp",
+            "architecture": "mlp_baseline",
+            "model_signature": "MLP:512->512->512->512->10",
+            "batch_size": 16,
+            "expected_replays_calibration": 100,
+            "parameter_count": 793098,
+            "input_elements": 8192,
+            "input_shape": [
+                16,
+                512
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 0.9886619999997492,
+            "l_graph_ms": 0.09572799999659765,
+            "c_setup_ms": 3.6444000002120447,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:11:59.652398+00:00"
+        },
+        {
+            "workload_type": "mlp",
+            "architecture": "mlp_baseline",
+            "model_signature": "MLP:512->512->512->512->10",
+            "batch_size": 64,
+            "expected_replays_calibration": 100,
+            "parameter_count": 793098,
+            "input_elements": 32768,
+            "input_shape": [
+                64,
+                512
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 0.7588739999937388,
+            "l_graph_ms": 0.12887200000477605,
+            "c_setup_ms": 2.8812000000471016,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:00.017858+00:00"
+        },
+        {
+            "workload_type": "cnn",
+            "architecture": "cnn_baseline",
+            "model_signature": "CNN:3x32x32->C32->10",
+            "batch_size": 1,
+            "expected_replays_calibration": 100,
+            "parameter_count": 102154,
+            "input_elements": 3072,
+            "input_shape": [
+                1,
+                3,
+                32,
+                32
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 1.5976359999967826,
+            "l_graph_ms": 0.07707200000368175,
+            "c_setup_ms": 4.174199999852135,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:01.276564+00:00"
+        },
+        {
+            "workload_type": "cnn",
+            "architecture": "cnn_baseline",
+            "model_signature": "CNN:3x32x32->C32->10",
+            "batch_size": 16,
+            "expected_replays_calibration": 100,
+            "parameter_count": 102154,
+            "input_elements": 49152,
+            "input_shape": [
+                16,
+                3,
+                32,
+                32
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 1.8430519999947137,
+            "l_graph_ms": 0.3899299999920913,
+            "c_setup_ms": 5.8833000002778135,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:02.207232+00:00"
+        },
+        {
+            "workload_type": "cnn",
+            "architecture": "cnn_baseline",
+            "model_signature": "CNN:3x32x32->C32->10",
+            "batch_size": 64,
+            "expected_replays_calibration": 100,
+            "parameter_count": 102154,
+            "input_elements": 196608,
+            "input_shape": [
+                64,
+                3,
+                32,
+                32
+            ],
+            "dtype": "torch.float32",
+            "l_normal_ms": 1.7070739999962825,
+            "l_graph_ms": 1.6349999999965803,
+            "c_setup_ms": 10.61790000039764,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:03.598202+00:00"
+        },
+        {
+            "workload_type": "transformer",
+            "architecture": "transformer_baseline",
+            "model_signature": "Transformer:L2_D128_H4_S64->10",
+            "batch_size": 1,
+            "expected_replays_calibration": 100,
+            "parameter_count": 402698,
+            "input_elements": 64,
+            "input_shape": [
+                1,
+                64
+            ],
+            "dtype": "torch.int64",
+            "l_normal_ms": 2.8160579999985202,
+            "l_graph_ms": 0.13725200000408222,
+            "c_setup_ms": 4.0921999998317915,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:05.101380+00:00"
+        },
+        {
+            "workload_type": "transformer",
+            "architecture": "transformer_baseline",
+            "model_signature": "Transformer:L2_D128_H4_S64->10",
+            "batch_size": 16,
+            "expected_replays_calibration": 100,
+            "parameter_count": 402698,
+            "input_elements": 1024,
+            "input_shape": [
+                16,
+                64
+            ],
+            "dtype": "torch.int64",
+            "l_normal_ms": 2.9638400000021647,
+            "l_graph_ms": 0.7545840000057069,
+            "c_setup_ms": 5.843899999945279,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:06.567305+00:00"
+        },
+        {
+            "workload_type": "transformer",
+            "architecture": "transformer_baseline",
+            "model_signature": "Transformer:L2_D128_H4_S64->10",
+            "batch_size": 64,
+            "expected_replays_calibration": 100,
+            "parameter_count": 402698,
+            "input_elements": 4096,
+            "input_shape": [
+                64,
+                64
+            ],
+            "dtype": "torch.int64",
+            "l_normal_ms": 2.8455920000033075,
+            "l_graph_ms": 2.65460599999642,
+            "c_setup_ms": 6.106099999669823,
+            "warmup_iterations": 50,
+            "calibration_trials": 7,
+            "timestamp_utc": "2026-12-19T11:12:08.810793+00:00"
+        }
+    ]
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b4:n1:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 4,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b4:n10:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 4,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b4:n100:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 4,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b4:n1000:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 4,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b32:n1:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 32,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b32:n10:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 32,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b32:n100:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 32,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b32:n1000:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 32,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b128:n1:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 128,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b128:n10:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 128,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b128:n100:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 128,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:cnn_baseline:b128:n1000:r1",
+    "family": "cnn",
+    "variant_name": "cnn_baseline",
+    "batch_size": 128,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b4:n1:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 4,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b4:n10:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 4,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b4:n100:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 4,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b4:n1000:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 4,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b32:n1:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 32,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b32:n10:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 32,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b32:n100:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 32,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b32:n1000:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 32,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b128:n1:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 128,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b128:n10:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 128,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b128:n100:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 128,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:mlp_baseline:b128:n1000:r1",
+    "family": "mlp",
+    "variant_name": "mlp_baseline",
+    "batch_size": 128,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b4:n1:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 4,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b4:n10:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 4,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b4:n100:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 4,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b4:n1000:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 4,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b32:n1:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 32,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b32:n10:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 32,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b32:n100:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 32,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b32:n1000:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 32,
+    "expected_replays": 1000
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b128:n1:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 128,
+    "expected_replays": 1
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b128:n10:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 128,
+    "expected_replays": 10
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b128:n100:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 128,
+    "expected_replays": 100
+  },
+  {
+    "observation_id": "rtx5060ti:deval:transformer_baseline:b128:n1000:r1",
+    "family": "transformer",
+    "variant_name": "transformer_baseline",
+    "batch_size": 128,
+    "expected_replays": 1000
+  }
+]

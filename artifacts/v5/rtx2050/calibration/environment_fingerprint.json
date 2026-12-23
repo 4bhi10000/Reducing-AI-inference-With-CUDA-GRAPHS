@@ -1,0 +1,11 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 2050",
+  "compute_capability": "8.6",
+  "total_vram_mb": 4096,
+  "pytorch_version": "2.14.1+cu130",
+  "cuda_runtime_version": "13.0",
+  "device_index": 0,
+  "device_type": "cuda",
+  "driver_version": "581.29",
+  "python_version": "3.14.7"
+}

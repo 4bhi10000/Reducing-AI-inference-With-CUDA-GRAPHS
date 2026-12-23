@@ -1,0 +1,30 @@
+{
+    "experiment": "Adaptive CUDA execution selection \u2014 Version 4",
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "gpu_vram_gb": 4.0,
+    "pytorch": "2.14.1+cu130",
+    "cuda_runtime": "13.0",
+    "model": "MLP:512->512->512->512->10",
+    "batch_sizes": [
+        1,
+        16,
+        64,
+        256,
+        1024
+    ],
+    "expected_repetitions": [
+        1,
+        10,
+        100,
+        1000
+    ],
+    "warmup_iterations": 50,
+    "post_capture_warmup_replays": 3,
+    "calibration_trials": 10,
+    "benchmark_trials": 15,
+    "setup_trials": 15,
+    "clone_outputs": true,
+    "min_improvement_pct": 5.0,
+    "noise_sigma_factor": 1.0,
+    "seed": 42
+}

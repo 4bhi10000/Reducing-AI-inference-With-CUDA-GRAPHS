@@ -1,0 +1,4610 @@
+[
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.266961+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.67952960007824,
+      "l_graph_ms": 0.05295359998126514,
+      "c_setup_ms": 3.4341400023549795,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.67952960007824,
+      "t_graph_point_ms": 3.4870936023362447,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.67952960007824,
+        "lower_ms": 0.363662842295911,
+        "upper_ms": 1.269748854370885,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.05295359998126514,
+        "lower_ms": 0.03318047220428759,
+        "upper_ms": 0.08451006163238085,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.4341400023549795,
+        "lower_ms": 2.0031713800244844,
+        "upper_ms": 5.8873233081188046,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.363662842295911,
+      "t_normal_upper_ms": 1.269748854370885,
+      "t_graph_lower_ms": 2.036351852228772,
+      "t_graph_upper_ms": 5.971833369751185,
+      "safety_margin_ms": 0.01818314211479555,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.269048+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.67952960007824,
+      "l_graph_ms": 0.05295359998126514,
+      "c_setup_ms": 3.4341400023549795,
+      "expected_replays": 10,
+      "t_normal_point_ms": 6.7952960007824,
+      "t_graph_point_ms": 3.963676002167631,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.67952960007824,
+        "lower_ms": 0.363662842295911,
+        "upper_ms": 1.269748854370885,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.05295359998126514,
+        "lower_ms": 0.03318047220428759,
+        "upper_ms": 0.08451006163238085,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.4341400023549795,
+        "lower_ms": 2.0031713800244844,
+        "upper_ms": 5.8873233081188046,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 3.63662842295911,
+      "t_normal_upper_ms": 12.69748854370885,
+      "t_graph_lower_ms": 2.33497610206736,
+      "t_graph_upper_ms": 6.732423924442613,
+      "safety_margin_ms": 0.1818314211479555,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.273108+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.67952960007824,
+      "l_graph_ms": 0.05295359998126514,
+      "c_setup_ms": 3.4341400023549795,
+      "expected_replays": 100,
+      "t_normal_point_ms": 67.952960007824,
+      "t_graph_point_ms": 8.729500000481494,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.67952960007824,
+        "lower_ms": 0.363662842295911,
+        "upper_ms": 1.269748854370885,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.05295359998126514,
+        "lower_ms": 0.03318047220428759,
+        "upper_ms": 0.08451006163238085,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.4341400023549795,
+        "lower_ms": 2.0031713800244844,
+        "upper_ms": 5.8873233081188046,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 36.3662842295911,
+      "t_normal_upper_ms": 126.9748854370885,
+      "t_graph_lower_ms": 5.321218600453243,
+      "t_graph_upper_ms": 14.33832947135689,
+      "safety_margin_ms": 1.8183142114795552,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (14.3383 ms) + M (1.8183 ms) < T_normal_lower (36.3663 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.275113+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.67952960007824,
+      "l_graph_ms": 0.05295359998126514,
+      "c_setup_ms": 3.4341400023549795,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 679.52960007824,
+      "t_graph_point_ms": 56.38773998362012,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.67952960007824,
+        "lower_ms": 0.363662842295911,
+        "upper_ms": 1.269748854370885,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.05295359998126514,
+        "lower_ms": 0.03318047220428759,
+        "upper_ms": 0.08451006163238085,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.4341400023549795,
+        "lower_ms": 2.0031713800244844,
+        "upper_ms": 5.8873233081188046,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 363.662842295911,
+      "t_normal_upper_ms": 1269.748854370885,
+      "t_graph_lower_ms": 35.18364358431207,
+      "t_graph_upper_ms": 90.39738494049966,
+      "safety_margin_ms": 18.18314211479555,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (90.3974 ms) + M (18.1831 ms) < T_normal_lower (363.6628 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.277118+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.4373983333061915,
+      "l_graph_ms": 0.12352233335453396,
+      "c_setup_ms": 3.305666667680877,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.4373983333061915,
+      "t_graph_point_ms": 3.429189001035411,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.4373983333061915,
+        "lower_ms": 0.23408181348878587,
+        "upper_ms": 0.8173095514239922,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.12352233335453396,
+        "lower_ms": 0.0773985026500353,
+        "upper_ms": 0.19713258415783647,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.305666667680877,
+        "lower_ms": 1.9282314803876066,
+        "upper_ms": 5.667074844986867,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.23408181348878587,
+      "t_normal_upper_ms": 0.8173095514239922,
+      "t_graph_lower_ms": 2.005629983037642,
+      "t_graph_upper_ms": 5.864207429144703,
+      "safety_margin_ms": 0.011704090674439295,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.279123+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.4373983333061915,
+      "l_graph_ms": 0.12352233335453396,
+      "c_setup_ms": 3.305666667680877,
+      "expected_replays": 10,
+      "t_normal_point_ms": 4.373983333061915,
+      "t_graph_point_ms": 4.5408900012262166,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.4373983333061915,
+        "lower_ms": 0.23408181348878587,
+        "upper_ms": 0.8173095514239922,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.12352233335453396,
+        "lower_ms": 0.0773985026500353,
+        "upper_ms": 0.19713258415783647,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.305666667680877,
+        "lower_ms": 1.9282314803876066,
+        "upper_ms": 5.667074844986867,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 2.3408181348878587,
+      "t_normal_upper_ms": 8.173095514239922,
+      "t_graph_lower_ms": 2.7022165068879596,
+      "t_graph_upper_ms": 7.638400686565231,
+      "safety_margin_ms": 0.11704090674439294,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.281695+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.4373983333061915,
+      "l_graph_ms": 0.12352233335453396,
+      "c_setup_ms": 3.305666667680877,
+      "expected_replays": 100,
+      "t_normal_point_ms": 43.73983333061915,
+      "t_graph_point_ms": 15.657900003134271,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.4373983333061915,
+        "lower_ms": 0.23408181348878587,
+        "upper_ms": 0.8173095514239922,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.12352233335453396,
+        "lower_ms": 0.0773985026500353,
+        "upper_ms": 0.19713258415783647,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.305666667680877,
+        "lower_ms": 1.9282314803876066,
+        "upper_ms": 5.667074844986867,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 23.408181348878585,
+      "t_normal_upper_ms": 81.73095514239922,
+      "t_graph_lower_ms": 9.668081745391136,
+      "t_graph_upper_ms": 25.380333260770513,
+      "safety_margin_ms": 1.1704090674439294,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=100): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.283695+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.4373983333061915,
+      "l_graph_ms": 0.12352233335453396,
+      "c_setup_ms": 3.305666667680877,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 437.3983333061915,
+      "t_graph_point_ms": 126.82800002221484,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.4373983333061915,
+        "lower_ms": 0.23408181348878587,
+        "upper_ms": 0.8173095514239922,
+        "expansion_factor": 1.8685703378111682,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.12352233335453396,
+        "lower_ms": 0.0773985026500353,
+        "upper_ms": 0.19713258415783647,
+        "expansion_factor": 1.595926653943836,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.305666667680877,
+        "lower_ms": 1.9282314803876066,
+        "upper_ms": 5.667074844986867,
+        "expansion_factor": 1.7143515710138613,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 234.08181348878588,
+      "t_normal_upper_ms": 817.3095514239922,
+      "t_graph_lower_ms": 79.3267341304229,
+      "t_graph_upper_ms": 202.79965900282335,
+      "safety_margin_ms": 11.704090674439295,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (202.7997 ms) + M (11.7041 ms) < T_normal_lower (234.0818 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.285694+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.45848299996578135,
+      "l_graph_ms": 0.21770299994386733,
+      "c_setup_ms": 2.3787999962223694,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.45848299996578135,
+      "t_graph_point_ms": 2.5965029961662367,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.45848299996578135,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.21770299994386733,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.3787999962223694,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.287694+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.45848299996578135,
+      "l_graph_ms": 0.21770299994386733,
+      "c_setup_ms": 2.3787999962223694,
+      "expected_replays": 10,
+      "t_normal_point_ms": 4.5848299996578135,
+      "t_graph_point_ms": 4.555829995661043,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.45848299996578135,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.21770299994386733,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.3787999962223694,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.289694+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.45848299996578135,
+      "l_graph_ms": 0.21770299994386733,
+      "c_setup_ms": 2.3787999962223694,
+      "expected_replays": 100,
+      "t_normal_point_ms": 45.848299996578135,
+      "t_graph_point_ms": 24.149099990609102,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.45848299996578135,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.21770299994386733,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.3787999962223694,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.291693+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.45848299996578135,
+      "l_graph_ms": 0.21770299994386733,
+      "c_setup_ms": 2.3787999962223694,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 458.48299996578135,
+      "t_graph_point_ms": 220.0817999400897,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.45848299996578135,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.21770299994386733,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.3787999962223694,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.293652+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1393484000582248,
+      "l_graph_ms": 0.027889400022104383,
+      "c_setup_ms": 1.9517800014000386,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.1393484000582248,
+      "t_graph_point_ms": 1.979669401422143,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1393484000582248,
+        "lower_ms": 0.08750169329711563,
+        "upper_ms": 0.22191543805732442,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.027889400022104383,
+        "lower_ms": 0.015109147779826072,
+        "upper_ms": 0.051479980534144314,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.9517800014000386,
+        "lower_ms": 1.0999026581833888,
+        "upper_ms": 3.4634384647791068,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.08750169329711563,
+      "t_normal_upper_ms": 0.22191543805732442,
+      "t_graph_lower_ms": 1.1150118059632148,
+      "t_graph_upper_ms": 3.514918445313251,
+      "safety_margin_ms": 0.004375084664855782,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.294536+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1393484000582248,
+      "l_graph_ms": 0.027889400022104383,
+      "c_setup_ms": 1.9517800014000386,
+      "expected_replays": 10,
+      "t_normal_point_ms": 1.393484000582248,
+      "t_graph_point_ms": 2.2306740016210824,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1393484000582248,
+        "lower_ms": 0.08750169329711563,
+        "upper_ms": 0.22191543805732442,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.027889400022104383,
+        "lower_ms": 0.015109147779826072,
+        "upper_ms": 0.051479980534144314,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.9517800014000386,
+        "lower_ms": 1.0999026581833888,
+        "upper_ms": 3.4634384647791068,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 0.8750169329711563,
+      "t_normal_upper_ms": 2.219154380573244,
+      "t_graph_lower_ms": 1.2509941359816494,
+      "t_graph_upper_ms": 3.97823827012055,
+      "safety_margin_ms": 0.04375084664855782,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.296540+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1393484000582248,
+      "l_graph_ms": 0.027889400022104383,
+      "c_setup_ms": 1.9517800014000386,
+      "expected_replays": 100,
+      "t_normal_point_ms": 13.93484000582248,
+      "t_graph_point_ms": 4.740720003610477,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1393484000582248,
+        "lower_ms": 0.08750169329711563,
+        "upper_ms": 0.22191543805732442,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.027889400022104383,
+        "lower_ms": 0.015109147779826072,
+        "upper_ms": 0.051479980534144314,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.9517800014000386,
+        "lower_ms": 1.0999026581833888,
+        "upper_ms": 3.4634384647791068,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 8.750169329711563,
+      "t_normal_upper_ms": 22.19154380573244,
+      "t_graph_lower_ms": 2.6108174361659957,
+      "t_graph_upper_ms": 8.611436518193539,
+      "safety_margin_ms": 0.4375084664855782,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=100): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.298543+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1393484000582248,
+      "l_graph_ms": 0.027889400022104383,
+      "c_setup_ms": 1.9517800014000386,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 139.3484000582248,
+      "t_graph_point_ms": 29.84118002350442,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1393484000582248,
+        "lower_ms": 0.08750169329711563,
+        "upper_ms": 0.22191543805732442,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.027889400022104383,
+        "lower_ms": 0.015109147779826072,
+        "upper_ms": 0.051479980534144314,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.9517800014000386,
+        "lower_ms": 1.0999026581833888,
+        "upper_ms": 3.4634384647791068,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 87.50169329711562,
+      "t_normal_upper_ms": 221.91543805732442,
+      "t_graph_lower_ms": 16.209050438009463,
+      "t_graph_upper_ms": 54.94341899892342,
+      "safety_margin_ms": 4.375084664855781,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (54.9434 ms) + M (4.3751 ms) < T_normal_lower (87.5017 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.302549+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1560813333101881,
+      "l_graph_ms": 0.03160199999304799,
+      "c_setup_ms": 2.0748000000215447,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.1560813333101881,
+      "t_graph_point_ms": 2.106402000014593,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1560813333101881,
+        "lower_ms": 0.09800888241993742,
+        "upper_ms": 0.24856300782520016,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.03160199999304799,
+        "lower_ms": 0.017120457509110537,
+        "upper_ms": 0.058332927319796266,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.0748000000215447,
+        "lower_ms": 1.169229131144712,
+        "upper_ms": 3.6817377581713795,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.09800888241993742,
+      "t_normal_upper_ms": 0.24856300782520016,
+      "t_graph_lower_ms": 1.1863495886538227,
+      "t_graph_upper_ms": 3.7400706854911756,
+      "safety_margin_ms": 0.004900444120996872,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.304551+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1560813333101881,
+      "l_graph_ms": 0.03160199999304799,
+      "c_setup_ms": 2.0748000000215447,
+      "expected_replays": 10,
+      "t_normal_point_ms": 1.5608133331018808,
+      "t_graph_point_ms": 2.3908199999520248,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1560813333101881,
+        "lower_ms": 0.09800888241993742,
+        "upper_ms": 0.24856300782520016,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.03160199999304799,
+        "lower_ms": 0.017120457509110537,
+        "upper_ms": 0.058332927319796266,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.0748000000215447,
+        "lower_ms": 1.169229131144712,
+        "upper_ms": 3.6817377581713795,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 0.9800888241993743,
+      "t_normal_upper_ms": 2.4856300782520018,
+      "t_graph_lower_ms": 1.3404337062358174,
+      "t_graph_upper_ms": 4.265067031369342,
+      "safety_margin_ms": 0.04900444120996872,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.306554+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1560813333101881,
+      "l_graph_ms": 0.03160199999304799,
+      "c_setup_ms": 2.0748000000215447,
+      "expected_replays": 100,
+      "t_normal_point_ms": 15.60813333101881,
+      "t_graph_point_ms": 5.234999999326344,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1560813333101881,
+        "lower_ms": 0.09800888241993742,
+        "upper_ms": 0.24856300782520016,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.03160199999304799,
+        "lower_ms": 0.017120457509110537,
+        "upper_ms": 0.058332927319796266,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.0748000000215447,
+        "lower_ms": 1.169229131144712,
+        "upper_ms": 3.6817377581713795,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 9.800888241993743,
+      "t_normal_upper_ms": 24.856300782520016,
+      "t_graph_lower_ms": 2.8812748820557657,
+      "t_graph_upper_ms": 9.515030490151005,
+      "safety_margin_ms": 0.4900444120996872,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=100): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.308403+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.1560813333101881,
+      "l_graph_ms": 0.03160199999304799,
+      "c_setup_ms": 2.0748000000215447,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 156.08133331018809,
+      "t_graph_point_ms": 33.67679999306954,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.1560813333101881,
+        "lower_ms": 0.09800888241993742,
+        "upper_ms": 0.24856300782520016,
+        "expansion_factor": 1.5925223250830303,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.03160199999304799,
+        "lower_ms": 0.017120457509110537,
+        "upper_ms": 0.058332927319796266,
+        "expansion_factor": 1.8458618863562026,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.0748000000215447,
+        "lower_ms": 1.169229131144712,
+        "upper_ms": 3.6817377581713795,
+        "expansion_factor": 1.7745024860869232,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 98.00888241993742,
+      "t_normal_upper_ms": 248.56300782520017,
+      "t_graph_lower_ms": 18.289686640255248,
+      "t_graph_upper_ms": 62.01466507796764,
+      "safety_margin_ms": 4.900444120996871,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (62.0147 ms) + M (4.9004 ms) < T_normal_lower (98.0089 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.310428+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.275295999890659,
+      "l_graph_ms": 0.035791999980574474,
+      "c_setup_ms": 1.8138000014005229,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.275295999890659,
+      "t_graph_point_ms": 1.8495920013810974,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.275295999890659,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.035791999980574474,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.8138000014005229,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.312432+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.275295999890659,
+      "l_graph_ms": 0.035791999980574474,
+      "c_setup_ms": 1.8138000014005229,
+      "expected_replays": 10,
+      "t_normal_point_ms": 2.75295999890659,
+      "t_graph_point_ms": 2.1717200012062676,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.275295999890659,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.035791999980574474,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.8138000014005229,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.314432+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.275295999890659,
+      "l_graph_ms": 0.035791999980574474,
+      "c_setup_ms": 1.8138000014005229,
+      "expected_replays": 100,
+      "t_normal_point_ms": 27.5295999890659,
+      "t_graph_point_ms": 5.39299999945797,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.275295999890659,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.035791999980574474,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.8138000014005229,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.316432+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.275295999890659,
+      "l_graph_ms": 0.035791999980574474,
+      "c_setup_ms": 1.8138000014005229,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 275.295999890659,
+      "t_graph_point_ms": 37.605799981975,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.275295999890659,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.035791999980574474,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 1.8138000014005229,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.318432+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": 64,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.9842779999889899,
+      "l_graph_ms": 0.10349140001926571,
+      "c_setup_ms": 2.327460001106374,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.9842779999889899,
+      "t_graph_point_ms": 2.4309514011256397,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9842779999889899,
+        "lower_ms": 0.7212571602793194,
+        "upper_ms": 1.3432146460593057,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.10349140001926571,
+        "lower_ms": 0.06735646104760022,
+        "upper_ms": 0.15901176682038973,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.327460001106374,
+        "lower_ms": 1.7710907087956362,
+        "upper_ms": 3.05860678385793,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.7212571602793194,
+      "t_normal_upper_ms": 1.3432146460593057,
+      "t_graph_lower_ms": 1.8384471698432365,
+      "t_graph_upper_ms": 3.2176185506783197,
+      "safety_margin_ms": 0.03606285801396597,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.320732+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": 64,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.9842779999889899,
+      "l_graph_ms": 0.10349140001926571,
+      "c_setup_ms": 2.327460001106374,
+      "expected_replays": 10,
+      "t_normal_point_ms": 9.842779999889899,
+      "t_graph_point_ms": 3.362374001299031,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9842779999889899,
+        "lower_ms": 0.7212571602793194,
+        "upper_ms": 1.3432146460593057,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.10349140001926571,
+        "lower_ms": 0.06735646104760022,
+        "upper_ms": 0.15901176682038973,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.327460001106374,
+        "lower_ms": 1.7710907087956362,
+        "upper_ms": 3.05860678385793,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 7.212571602793194,
+      "t_normal_upper_ms": 13.432146460593057,
+      "t_graph_lower_ms": 2.4446553192716385,
+      "t_graph_upper_ms": 4.648724452061828,
+      "safety_margin_ms": 0.3606285801396597,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=10): T_graph_upper (4.6487 ms) + M (0.3606 ms) < T_normal_lower (7.2126 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.322754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": 64,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.9842779999889899,
+      "l_graph_ms": 0.10349140001926571,
+      "c_setup_ms": 2.327460001106374,
+      "expected_replays": 100,
+      "t_normal_point_ms": 98.42779999889899,
+      "t_graph_point_ms": 12.676600003032945,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9842779999889899,
+        "lower_ms": 0.7212571602793194,
+        "upper_ms": 1.3432146460593057,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.10349140001926571,
+        "lower_ms": 0.06735646104760022,
+        "upper_ms": 0.15901176682038973,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.327460001106374,
+        "lower_ms": 1.7710907087956362,
+        "upper_ms": 3.05860678385793,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 72.12571602793194,
+      "t_normal_upper_ms": 134.32146460593057,
+      "t_graph_lower_ms": 8.506736813555658,
+      "t_graph_upper_ms": 18.9597834658969,
+      "safety_margin_ms": 3.6062858013965973,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (18.9598 ms) + M (3.6063 ms) < T_normal_lower (72.1257 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.324754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": 64,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.9842779999889899,
+      "l_graph_ms": 0.10349140001926571,
+      "c_setup_ms": 2.327460001106374,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 984.2779999889899,
+      "t_graph_point_ms": 105.81886002037209,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9842779999889899,
+        "lower_ms": 0.7212571602793194,
+        "upper_ms": 1.3432146460593057,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.10349140001926571,
+        "lower_ms": 0.06735646104760022,
+        "upper_ms": 0.15901176682038973,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.327460001106374,
+        "lower_ms": 1.7710907087956362,
+        "upper_ms": 3.05860678385793,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 721.2571602793195,
+      "t_normal_upper_ms": 1343.2146460593058,
+      "t_graph_lower_ms": 69.12755175639586,
+      "t_graph_upper_ms": 162.07037360424766,
+      "safety_margin_ms": 36.06285801396597,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (162.0704 ms) + M (36.0629 ms) < T_normal_lower (721.2572 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.325754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": 64,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7380429999708819,
+      "l_graph_ms": 0.2622813333679611,
+      "c_setup_ms": 2.827333334910994,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.7380429999708819,
+      "t_graph_point_ms": 3.089614668278955,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7380429999708819,
+        "lower_ms": 0.5408215954526897,
+        "upper_ms": 1.0071851316330604,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.2622813333679611,
+        "lower_ms": 0.1707034827166605,
+        "upper_ms": 0.40298825037716446,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.827333334910994,
+        "lower_ms": 2.1514714743749455,
+        "upper_ms": 3.715510004157187,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.5408215954526897,
+      "t_normal_upper_ms": 1.0071851316330604,
+      "t_graph_lower_ms": 2.322174957091606,
+      "t_graph_upper_ms": 4.118498254534352,
+      "safety_margin_ms": 0.027041079772634487,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.327754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": 64,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7380429999708819,
+      "l_graph_ms": 0.2622813333679611,
+      "c_setup_ms": 2.827333334910994,
+      "expected_replays": 10,
+      "t_normal_point_ms": 7.380429999708818,
+      "t_graph_point_ms": 5.450146668590605,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7380429999708819,
+        "lower_ms": 0.5408215954526897,
+        "upper_ms": 1.0071851316330604,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.2622813333679611,
+        "lower_ms": 0.1707034827166605,
+        "upper_ms": 0.40298825037716446,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.827333334910994,
+        "lower_ms": 2.1514714743749455,
+        "upper_ms": 3.715510004157187,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 5.408215954526897,
+      "t_normal_upper_ms": 10.071851316330605,
+      "t_graph_lower_ms": 3.85850630154155,
+      "t_graph_upper_ms": 7.745392507928832,
+      "safety_margin_ms": 0.27041079772634485,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.328754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": 64,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7380429999708819,
+      "l_graph_ms": 0.2622813333679611,
+      "c_setup_ms": 2.827333334910994,
+      "expected_replays": 100,
+      "t_normal_point_ms": 73.80429999708818,
+      "t_graph_point_ms": 29.055466671707105,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7380429999708819,
+        "lower_ms": 0.5408215954526897,
+        "upper_ms": 1.0071851316330604,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.2622813333679611,
+        "lower_ms": 0.1707034827166605,
+        "upper_ms": 0.40298825037716446,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.827333334910994,
+        "lower_ms": 2.1514714743749455,
+        "upper_ms": 3.715510004157187,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 54.08215954526897,
+      "t_normal_upper_ms": 100.71851316330604,
+      "t_graph_lower_ms": 19.221819746040993,
+      "t_graph_upper_ms": 44.014335041873636,
+      "safety_margin_ms": 2.704107977263449,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (44.0143 ms) + M (2.7041 ms) < T_normal_lower (54.0822 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.330754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": 64,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7380429999708819,
+      "l_graph_ms": 0.2622813333679611,
+      "c_setup_ms": 2.827333334910994,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 738.0429999708819,
+      "t_graph_point_ms": 265.1086667028721,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7380429999708819,
+        "lower_ms": 0.5408215954526897,
+        "upper_ms": 1.0071851316330604,
+        "expansion_factor": 1.3646699876196877,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.2622813333679611,
+        "lower_ms": 0.1707034827166605,
+        "upper_ms": 0.40298825037716446,
+        "expansion_factor": 1.5364732411658213,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 2.827333334910994,
+        "lower_ms": 2.1514714743749455,
+        "upper_ms": 3.715510004157187,
+        "expansion_factor": 1.3141393546630233,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 540.8215954526897,
+      "t_normal_upper_ms": 1007.1851316330605,
+      "t_graph_lower_ms": 172.85495419103543,
+      "t_graph_upper_ms": 406.7037603813216,
+      "safety_margin_ms": 27.04107977263449,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (406.7038 ms) + M (27.0411 ms) < T_normal_lower (540.8216 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.331754+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": 64,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7556289999047294,
+      "l_graph_ms": 0.42235400003846735,
+      "c_setup_ms": 3.1257999944500625,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.7556289999047294,
+      "t_graph_point_ms": 3.54815399448853,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7556289999047294,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.42235400003846735,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.1257999944500625,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.333617+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": 64,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7556289999047294,
+      "l_graph_ms": 0.42235400003846735,
+      "c_setup_ms": 3.1257999944500625,
+      "expected_replays": 10,
+      "t_normal_point_ms": 7.556289999047294,
+      "t_graph_point_ms": 7.349339994834736,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7556289999047294,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.42235400003846735,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.1257999944500625,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.335620+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": 64,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7556289999047294,
+      "l_graph_ms": 0.42235400003846735,
+      "c_setup_ms": 3.1257999944500625,
+      "expected_replays": 100,
+      "t_normal_point_ms": 75.56289999047294,
+      "t_graph_point_ms": 45.3611999982968,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7556289999047294,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.42235400003846735,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.1257999944500625,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T04:24:49.337623+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": 64,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "compute_capability": "12.0",
+      "total_vram_mb": 16311,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "610.88",
+      "python_version": "3.12.10",
+      "slug": "rtx5060ti",
+      "key": "NVIDIA GeForce RTX 5060 Ti|cc=12.0|vram=16311MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx5060ti_v5_frozen_exact_per_batch_v2",
+    "profile_sha256": "22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5",
+    "prediction": {
+      "l_normal_ms": 0.7556289999047294,
+      "l_graph_ms": 0.42235400003846735,
+      "c_setup_ms": 3.1257999944500625,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 755.6289999047294,
+      "t_graph_point_ms": 425.4798000329174,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.7556289999047294,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.42235400003846735,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 3.1257999944500625,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  }
+]

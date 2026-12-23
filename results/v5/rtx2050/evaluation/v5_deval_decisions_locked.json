@@ -1,0 +1,4610 @@
+[
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.600348+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9662146000002849,
+      "l_graph_ms": 0.09582859999932225,
+      "c_setup_ms": 6.584660000066833,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.9662146000002849,
+      "t_graph_point_ms": 6.680488600066155,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9662146000002849,
+        "lower_ms": 0.6391890725080841,
+        "upper_ms": 1.4605547769934744,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.09582859999932225,
+        "lower_ms": 0.050251997646343756,
+        "upper_ms": 0.18274140348524537,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.584660000066833,
+        "lower_ms": 3.434158408178114,
+        "upper_ms": 12.62543603499125,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.6391890725080841,
+      "t_normal_upper_ms": 1.4605547769934744,
+      "t_graph_lower_ms": 3.4844104058244576,
+      "t_graph_upper_ms": 12.808177438476495,
+      "safety_margin_ms": 0.031959453625404206,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.605346+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9662146000002849,
+      "l_graph_ms": 0.09582859999932225,
+      "c_setup_ms": 6.584660000066833,
+      "expected_replays": 10,
+      "t_normal_point_ms": 9.66214600000285,
+      "t_graph_point_ms": 7.542946000060056,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9662146000002849,
+        "lower_ms": 0.6391890725080841,
+        "upper_ms": 1.4605547769934744,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.09582859999932225,
+        "lower_ms": 0.050251997646343756,
+        "upper_ms": 0.18274140348524537,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.584660000066833,
+        "lower_ms": 3.434158408178114,
+        "upper_ms": 12.62543603499125,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 6.391890725080841,
+      "t_normal_upper_ms": 14.605547769934743,
+      "t_graph_lower_ms": 3.9366783846415516,
+      "t_graph_upper_ms": 14.452850069843704,
+      "safety_margin_ms": 0.31959453625404205,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.610205+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9662146000002849,
+      "l_graph_ms": 0.09582859999932225,
+      "c_setup_ms": 6.584660000066833,
+      "expected_replays": 100,
+      "t_normal_point_ms": 96.62146000002849,
+      "t_graph_point_ms": 16.167519999999058,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9662146000002849,
+        "lower_ms": 0.6391890725080841,
+        "upper_ms": 1.4605547769934744,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.09582859999932225,
+        "lower_ms": 0.050251997646343756,
+        "upper_ms": 0.18274140348524537,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.584660000066833,
+        "lower_ms": 3.434158408178114,
+        "upper_ms": 12.62543603499125,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 63.91890725080841,
+      "t_normal_upper_ms": 146.05547769934745,
+      "t_graph_lower_ms": 8.45935817281249,
+      "t_graph_upper_ms": 30.899576383515786,
+      "safety_margin_ms": 3.195945362540421,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (30.8996 ms) + M (3.1959 ms) < T_normal_lower (63.9189 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.616455+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        4,
+        512
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9662146000002849,
+      "l_graph_ms": 0.09582859999932225,
+      "c_setup_ms": 6.584660000066833,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 966.2146000002849,
+      "t_graph_point_ms": 102.41325999938908,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9662146000002849,
+        "lower_ms": 0.6391890725080841,
+        "upper_ms": 1.4605547769934744,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.09582859999932225,
+        "lower_ms": 0.050251997646343756,
+        "upper_ms": 0.18274140348524537,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.584660000066833,
+        "lower_ms": 3.434158408178114,
+        "upper_ms": 12.62543603499125,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 639.1890725080841,
+      "t_normal_upper_ms": 1460.5547769934744,
+      "t_graph_lower_ms": 53.68615605452187,
+      "t_graph_upper_ms": 195.36683952023662,
+      "safety_margin_ms": 31.95945362540421,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (195.3668 ms) + M (31.9595 ms) < T_normal_lower (639.1891 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.621341+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9727483333332051,
+      "l_graph_ms": 0.11367299999998674,
+      "c_setup_ms": 4.843433333311016,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.9727483333332051,
+      "t_graph_point_ms": 4.957106333311003,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9727483333332051,
+        "lower_ms": 0.6435113948462926,
+        "upper_ms": 1.470431335918371,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.11367299999998674,
+        "lower_ms": 0.059609504140648695,
+        "upper_ms": 0.21676997846700036,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.843433333311016,
+        "lower_ms": 2.5260404190757537,
+        "upper_ms": 9.286805657215712,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 0.6435113948462926,
+      "t_normal_upper_ms": 1.470431335918371,
+      "t_graph_lower_ms": 2.5856499232164025,
+      "t_graph_upper_ms": 9.503575635682713,
+      "safety_margin_ms": 0.032175569742314634,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.626137+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9727483333332051,
+      "l_graph_ms": 0.11367299999998674,
+      "c_setup_ms": 4.843433333311016,
+      "expected_replays": 10,
+      "t_normal_point_ms": 9.727483333332051,
+      "t_graph_point_ms": 5.980163333310884,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9727483333332051,
+        "lower_ms": 0.6435113948462926,
+        "upper_ms": 1.470431335918371,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.11367299999998674,
+        "lower_ms": 0.059609504140648695,
+        "upper_ms": 0.21676997846700036,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.843433333311016,
+        "lower_ms": 2.5260404190757537,
+        "upper_ms": 9.286805657215712,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 6.435113948462926,
+      "t_normal_upper_ms": 14.70431335918371,
+      "t_graph_lower_ms": 3.122135460482241,
+      "t_graph_upper_ms": 11.454505441885715,
+      "safety_margin_ms": 0.32175569742314636,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.632106+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9727483333332051,
+      "l_graph_ms": 0.11367299999998674,
+      "c_setup_ms": 4.843433333311016,
+      "expected_replays": 100,
+      "t_normal_point_ms": 97.27483333332052,
+      "t_graph_point_ms": 16.21073333330969,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9727483333332051,
+        "lower_ms": 0.6435113948462926,
+        "upper_ms": 1.470431335918371,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.11367299999998674,
+        "lower_ms": 0.059609504140648695,
+        "upper_ms": 0.21676997846700036,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.843433333311016,
+        "lower_ms": 2.5260404190757537,
+        "upper_ms": 9.286805657215712,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 64.35113948462926,
+      "t_normal_upper_ms": 147.0431335918371,
+      "t_graph_lower_ms": 8.486990833140624,
+      "t_graph_upper_ms": 30.96380350391575,
+      "safety_margin_ms": 3.217556974231463,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (30.9638 ms) + M (3.2176 ms) < T_normal_lower (64.3511 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.636686+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        32,
+        512
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 16384,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9727483333332051,
+      "l_graph_ms": 0.11367299999998674,
+      "c_setup_ms": 4.843433333311016,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 972.7483333332051,
+      "t_graph_point_ms": 118.51643333329775,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "mlp:MLP:512->512->512->512->10:mlp_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9727483333332051,
+        "lower_ms": 0.6435113948462926,
+        "upper_ms": 1.470431335918371,
+        "expansion_factor": 1.5116256543764126,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.11367299999998674,
+        "lower_ms": 0.059609504140648695,
+        "upper_ms": 0.21676997846700036,
+        "expansion_factor": 1.9069610062814004,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.843433333311016,
+        "lower_ms": 2.5260404190757537,
+        "upper_ms": 9.286805657215712,
+        "expansion_factor": 1.91740135935084,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 643.5113948462927,
+      "t_normal_upper_ms": 1470.431335918371,
+      "t_graph_lower_ms": 62.13554455972445,
+      "t_graph_upper_ms": 226.05678412421608,
+      "safety_margin_ms": 32.175569742314636,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (226.0568 ms) + M (32.1756 ms) < T_normal_lower (643.5114 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.642096+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9964189999993778,
+      "l_graph_ms": 0.1277170000003025,
+      "c_setup_ms": 4.4316999999409745,
+      "expected_replays": 1,
+      "t_normal_point_ms": 0.9964189999993778,
+      "t_graph_point_ms": 4.559416999941277,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9964189999993778,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.1277170000003025,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.4316999999409745,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.648403+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9964189999993778,
+      "l_graph_ms": 0.1277170000003025,
+      "c_setup_ms": 4.4316999999409745,
+      "expected_replays": 10,
+      "t_normal_point_ms": 9.964189999993778,
+      "t_graph_point_ms": 5.708869999944,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9964189999993778,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.1277170000003025,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.4316999999409745,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.653642+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9964189999993778,
+      "l_graph_ms": 0.1277170000003025,
+      "c_setup_ms": 4.4316999999409745,
+      "expected_replays": 100,
+      "t_normal_point_ms": 99.64189999993778,
+      "t_graph_point_ms": 17.203399999971225,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9964189999993778,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.1277170000003025,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.4316999999409745,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.658704+00:00",
+    "workload": {
+      "workload_family": "mlp",
+      "model_signature": "MLP:512->512->512->512->10",
+      "architecture_variant": "mlp_baseline",
+      "input_shape": [
+        128,
+        512
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 793098,
+      "input_elements": 65536,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 0.9964189999993778,
+      "l_graph_ms": 0.1277170000003025,
+      "c_setup_ms": 4.4316999999409745,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 996.4189999993778,
+      "t_graph_point_ms": 132.14870000024348,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 0.9964189999993778,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.1277170000003025,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 4.4316999999409745,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.669182+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.9117303999998967,
+      "l_graph_ms": 0.32418680000023414,
+      "c_setup_ms": 6.879100000037397,
+      "expected_replays": 1,
+      "t_normal_point_ms": 1.9117303999998967,
+      "t_graph_point_ms": 7.203286800037631,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.9117303999998967,
+        "lower_ms": 1.6388737416070402,
+        "upper_ms": 2.2300150582070106,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.32418680000023414,
+        "lower_ms": 0.16021479396855812,
+        "upper_ms": 0.6559761348569155,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.879100000037397,
+        "lower_ms": 1.7441379586218495,
+        "upper_ms": 27.13203767889241,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 1.6388737416070402,
+      "t_normal_upper_ms": 2.2300150582070106,
+      "t_graph_lower_ms": 1.9043527525904076,
+      "t_graph_upper_ms": 27.788013813749323,
+      "safety_margin_ms": 0.08194368708035202,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.673840+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.9117303999998967,
+      "l_graph_ms": 0.32418680000023414,
+      "c_setup_ms": 6.879100000037397,
+      "expected_replays": 10,
+      "t_normal_point_ms": 19.117303999998967,
+      "t_graph_point_ms": 10.120968000039738,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.9117303999998967,
+        "lower_ms": 1.6388737416070402,
+        "upper_ms": 2.2300150582070106,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.32418680000023414,
+        "lower_ms": 0.16021479396855812,
+        "upper_ms": 0.6559761348569155,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.879100000037397,
+        "lower_ms": 1.7441379586218495,
+        "upper_ms": 27.13203767889241,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 16.388737416070402,
+      "t_normal_upper_ms": 22.300150582070106,
+      "t_graph_lower_ms": 3.3462858983074306,
+      "t_graph_upper_ms": 33.69179902746156,
+      "safety_margin_ms": 0.8194368708035201,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.679153+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.9117303999998967,
+      "l_graph_ms": 0.32418680000023414,
+      "c_setup_ms": 6.879100000037397,
+      "expected_replays": 100,
+      "t_normal_point_ms": 191.17303999998967,
+      "t_graph_point_ms": 39.29778000006081,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.9117303999998967,
+        "lower_ms": 1.6388737416070402,
+        "upper_ms": 2.2300150582070106,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.32418680000023414,
+        "lower_ms": 0.16021479396855812,
+        "upper_ms": 0.6559761348569155,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.879100000037397,
+        "lower_ms": 1.7441379586218495,
+        "upper_ms": 27.13203767889241,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 163.887374160704,
+      "t_normal_upper_ms": 223.00150582070106,
+      "t_graph_lower_ms": 17.765617355477662,
+      "t_graph_upper_ms": 92.72965116458397,
+      "safety_margin_ms": 8.194368708035201,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (92.7297 ms) + M (8.1944 ms) < T_normal_lower (163.8874 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.684741+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        4,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 4,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 12288,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.9117303999998967,
+      "l_graph_ms": 0.32418680000023414,
+      "c_setup_ms": 6.879100000037397,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 1911.7303999998967,
+      "t_graph_point_ms": 331.06590000027154,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.9117303999998967,
+        "lower_ms": 1.6388737416070402,
+        "upper_ms": 2.2300150582070106,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.32418680000023414,
+        "lower_ms": 0.16021479396855812,
+        "upper_ms": 0.6559761348569155,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.879100000037397,
+        "lower_ms": 1.7441379586218495,
+        "upper_ms": 27.13203767889241,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 1638.8737416070403,
+      "t_normal_upper_ms": 2230.0150582070105,
+      "t_graph_lower_ms": 161.95893192717998,
+      "t_graph_upper_ms": 683.108172535808,
+      "safety_margin_ms": 81.94368708035202,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (683.1082 ms) + M (81.9437 ms) < T_normal_lower (1638.8737 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.690432+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.7966539999993831,
+      "l_graph_ms": 0.8146406666666431,
+      "c_setup_ms": 13.472599999962162,
+      "expected_replays": 1,
+      "t_normal_point_ms": 1.7966539999993831,
+      "t_graph_point_ms": 14.287240666628804,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.7966539999993831,
+        "lower_ms": 1.5402219179819516,
+        "upper_ms": 2.0957795484063544,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.8146406666666431,
+        "lower_ms": 0.4025996325831613,
+        "upper_ms": 1.648385547520317,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 13.472599999962162,
+        "lower_ms": 3.415864438827026,
+        "upper_ms": 53.13763295047784,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 1.5402219179819516,
+      "t_normal_upper_ms": 2.0957795484063544,
+      "t_graph_lower_ms": 3.818464071410187,
+      "t_graph_upper_ms": 54.78601849799816,
+      "safety_margin_ms": 0.07701109589909759,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.695582+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.7966539999993831,
+      "l_graph_ms": 0.8146406666666431,
+      "c_setup_ms": 13.472599999962162,
+      "expected_replays": 10,
+      "t_normal_point_ms": 17.96653999999383,
+      "t_graph_point_ms": 21.619006666628593,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.7966539999993831,
+        "lower_ms": 1.5402219179819516,
+        "upper_ms": 2.0957795484063544,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.8146406666666431,
+        "lower_ms": 0.4025996325831613,
+        "upper_ms": 1.648385547520317,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 13.472599999962162,
+        "lower_ms": 3.415864438827026,
+        "upper_ms": 53.13763295047784,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 15.402219179819516,
+      "t_normal_upper_ms": 20.957795484063546,
+      "t_graph_lower_ms": 7.441860764658639,
+      "t_graph_upper_ms": 69.62148842568101,
+      "safety_margin_ms": 0.7701109589909758,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.700870+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.7966539999993831,
+      "l_graph_ms": 0.8146406666666431,
+      "c_setup_ms": 13.472599999962162,
+      "expected_replays": 100,
+      "t_normal_point_ms": 179.6653999999383,
+      "t_graph_point_ms": 94.93666666662646,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.7966539999993831,
+        "lower_ms": 1.5402219179819516,
+        "upper_ms": 2.0957795484063544,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.8146406666666431,
+        "lower_ms": 0.4025996325831613,
+        "upper_ms": 1.648385547520317,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 13.472599999962162,
+        "lower_ms": 3.415864438827026,
+        "upper_ms": 53.13763295047784,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 154.02219179819517,
+      "t_normal_upper_ms": 209.57795484063544,
+      "t_graph_lower_ms": 43.675827697143156,
+      "t_graph_upper_ms": 217.97618770250955,
+      "safety_margin_ms": 7.701109589909759,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=100): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.706013+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        32,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 32,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 98304,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.7966539999993831,
+      "l_graph_ms": 0.8146406666666431,
+      "c_setup_ms": 13.472599999962162,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 1796.6539999993831,
+      "t_graph_point_ms": 828.1132666666053,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "cnn:CNN:3x32x32->C32->10:cnn_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.7966539999993831,
+        "lower_ms": 1.5402219179819516,
+        "upper_ms": 2.0957795484063544,
+        "expansion_factor": 1.1664903472828234,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.8146406666666431,
+        "lower_ms": 0.4025996325831613,
+        "upper_ms": 1.648385547520317,
+        "expansion_factor": 2.0234510931859093,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 13.472599999962162,
+        "lower_ms": 3.415864438827026,
+        "upper_ms": 53.13763295047784,
+        "expansion_factor": 3.9441260744494064,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 1540.2219179819517,
+      "t_normal_upper_ms": 2095.7795484063545,
+      "t_graph_lower_ms": 406.0154970219883,
+      "t_graph_upper_ms": 1701.5231804707948,
+      "safety_margin_ms": 77.0110958990976,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=1000): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.716325+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.8006419999994705,
+      "l_graph_ms": 1.638517999999749,
+      "c_setup_ms": 5.145200000015393,
+      "expected_replays": 1,
+      "t_normal_point_ms": 1.8006419999994705,
+      "t_graph_point_ms": 6.783718000015142,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.8006419999994705,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.638517999999749,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 5.145200000015393,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.720899+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.8006419999994705,
+      "l_graph_ms": 1.638517999999749,
+      "c_setup_ms": 5.145200000015393,
+      "expected_replays": 10,
+      "t_normal_point_ms": 18.006419999994705,
+      "t_graph_point_ms": 21.530380000012883,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.8006419999994705,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.638517999999749,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 5.145200000015393,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.725310+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.8006419999994705,
+      "l_graph_ms": 1.638517999999749,
+      "c_setup_ms": 5.145200000015393,
+      "expected_replays": 100,
+      "t_normal_point_ms": 180.06419999994705,
+      "t_graph_point_ms": 168.9969999999903,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.8006419999994705,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.638517999999749,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 5.145200000015393,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.731693+00:00",
+    "workload": {
+      "workload_family": "cnn",
+      "model_signature": "CNN:3x32x32->C32->10",
+      "architecture_variant": "cnn_baseline",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "batch_size": 128,
+      "dtype": "torch.float32",
+      "parameter_count": 102154,
+      "input_elements": 393216,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 1.8006419999994705,
+      "l_graph_ms": 1.638517999999749,
+      "c_setup_ms": 5.145200000015393,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 1800.6419999994705,
+      "t_graph_point_ms": 1643.6631999997644,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 1.8006419999994705,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.638517999999749,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 5.145200000015393,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.758423+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.926868999999442,
+      "l_graph_ms": 0.26586240000051475,
+      "c_setup_ms": 6.049899999970876,
+      "expected_replays": 1,
+      "t_normal_point_ms": 2.926868999999442,
+      "t_graph_point_ms": 6.3157623999713906,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.926868999999442,
+        "lower_ms": 2.3856071349685823,
+        "upper_ms": 3.5909358324712395,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.26586240000051475,
+        "lower_ms": 0.06526121508875829,
+        "upper_ms": 1.0830753861677536,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.049899999970876,
+        "lower_ms": 3.755783203477033,
+        "upper_ms": 9.745314898837297,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 2.3856071349685823,
+      "t_normal_upper_ms": 3.5909358324712395,
+      "t_graph_lower_ms": 3.8210444185657915,
+      "t_graph_upper_ms": 10.82839028500505,
+      "safety_margin_ms": 0.11928035674842913,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.769557+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.926868999999442,
+      "l_graph_ms": 0.26586240000051475,
+      "c_setup_ms": 6.049899999970876,
+      "expected_replays": 10,
+      "t_normal_point_ms": 29.26868999999442,
+      "t_graph_point_ms": 8.708523999976023,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.926868999999442,
+        "lower_ms": 2.3856071349685823,
+        "upper_ms": 3.5909358324712395,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.26586240000051475,
+        "lower_ms": 0.06526121508875829,
+        "upper_ms": 1.0830753861677536,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.049899999970876,
+        "lower_ms": 3.755783203477033,
+        "upper_ms": 9.745314898837297,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 23.856071349685823,
+      "t_normal_upper_ms": 35.90935832471239,
+      "t_graph_lower_ms": 4.408395354364616,
+      "t_graph_upper_ms": 20.576068760514833,
+      "safety_margin_ms": 1.1928035674842912,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=10): T_graph_upper (20.5761 ms) + M (1.1928 ms) < T_normal_lower (23.8561 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.776971+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.926868999999442,
+      "l_graph_ms": 0.26586240000051475,
+      "c_setup_ms": 6.049899999970876,
+      "expected_replays": 100,
+      "t_normal_point_ms": 292.6868999999442,
+      "t_graph_point_ms": 32.63614000002235,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.926868999999442,
+        "lower_ms": 2.3856071349685823,
+        "upper_ms": 3.5909358324712395,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.26586240000051475,
+        "lower_ms": 0.06526121508875829,
+        "upper_ms": 1.0830753861677536,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.049899999970876,
+        "lower_ms": 3.755783203477033,
+        "upper_ms": 9.745314898837297,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 238.56071349685823,
+      "t_normal_upper_ms": 359.09358324712395,
+      "t_graph_lower_ms": 10.281904712352862,
+      "t_graph_upper_ms": 118.05285351561265,
+      "safety_margin_ms": 11.928035674842912,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=100): T_graph_upper (118.0529 ms) + M (11.9280 ms) < T_normal_lower (238.5607 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.785701+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        4,
+        64
+      ],
+      "batch_size": 4,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 256,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.926868999999442,
+      "l_graph_ms": 0.26586240000051475,
+      "c_setup_ms": 6.049899999970876,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 2926.868999999442,
+      "t_graph_point_ms": 271.91230000048563,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        1,
+        16
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.926868999999442,
+        "lower_ms": 2.3856071349685823,
+        "upper_ms": 3.5909358324712395,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 0.26586240000051475,
+        "lower_ms": 0.06526121508875829,
+        "upper_ms": 1.0830753861677536,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.049899999970876,
+        "lower_ms": 3.755783203477033,
+        "upper_ms": 9.745314898837297,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "CUDA Graph",
+      "decision_category": "graph_selected",
+      "reason_code": "GRAPH_HIGH_CONF_DOMINATES",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 2385.607134968582,
+      "t_normal_upper_ms": 3590.9358324712393,
+      "t_graph_lower_ms": 69.01699829223533,
+      "t_graph_upper_ms": 1092.8207010665908,
+      "safety_margin_ms": 119.28035674842911,
+      "conservative_inequality_passed": true
+    },
+    "human_explanation": "Selected CUDA Graph (confidence=HIGH, N=1000): T_graph_upper (1092.8207 ms) + M (119.2804 ms) < T_normal_lower (2385.6071 ms)."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.793306+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.9440316666659783,
+      "l_graph_ms": 1.4805193333328739,
+      "c_setup_ms": 6.4444666666076955,
+      "expected_replays": 1,
+      "t_normal_point_ms": 2.9440316666659783,
+      "t_graph_point_ms": 7.924985999940569,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.9440316666659783,
+        "lower_ms": 2.39959593325603,
+        "upper_ms": 3.6119924751544743,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.4805193333328739,
+        "lower_ms": 0.36342292349544214,
+        "upper_ms": 6.031368289292591,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.4444666666076955,
+        "lower_ms": 4.0007305347079,
+        "upper_ms": 10.380891753823144,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_COST_FASTER",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": 2.39959593325603,
+      "t_normal_upper_ms": 3.6119924751544743,
+      "t_graph_lower_ms": 4.364153458203342,
+      "t_graph_upper_ms": 16.412260043115737,
+      "safety_margin_ms": 0.11997979666280151,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_COST_FASTER, confidence=HIGH, N=1): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.801698+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.9440316666659783,
+      "l_graph_ms": 1.4805193333328739,
+      "c_setup_ms": 6.4444666666076955,
+      "expected_replays": 10,
+      "t_normal_point_ms": 29.440316666659783,
+      "t_graph_point_ms": 21.249659999936434,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.9440316666659783,
+        "lower_ms": 2.39959593325603,
+        "upper_ms": 3.6119924751544743,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.4805193333328739,
+        "lower_ms": 0.36342292349544214,
+        "upper_ms": 6.031368289292591,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.4444666666076955,
+        "lower_ms": 4.0007305347079,
+        "upper_ms": 10.380891753823144,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": 23.9959593325603,
+      "t_normal_upper_ms": 36.119924751544744,
+      "t_graph_lower_ms": 7.634959769662322,
+      "t_graph_upper_ms": 70.69457464674906,
+      "safety_margin_ms": 1.199797966628015,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=10): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.809399+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.9440316666659783,
+      "l_graph_ms": 1.4805193333328739,
+      "c_setup_ms": 6.4444666666076955,
+      "expected_replays": 100,
+      "t_normal_point_ms": 294.4031666665978,
+      "t_graph_point_ms": 154.4963999998951,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.9440316666659783,
+        "lower_ms": 2.39959593325603,
+        "upper_ms": 3.6119924751544743,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.4805193333328739,
+        "lower_ms": 0.36342292349544214,
+        "upper_ms": 6.031368289292591,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.4444666666076955,
+        "lower_ms": 4.0007305347079,
+        "upper_ms": 10.380891753823144,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": 239.95959332560298,
+      "t_normal_upper_ms": 361.19924751544744,
+      "t_graph_lower_ms": 40.343022884252115,
+      "t_graph_upper_ms": 613.5177206830822,
+      "safety_margin_ms": 11.99797966628015,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=100): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.817126+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        32,
+        64
+      ],
+      "batch_size": 32,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 2048,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 2.9440316666659783,
+      "l_graph_ms": 1.4805193333328739,
+      "c_setup_ms": 6.4444666666076955,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 2944.0316666659783,
+      "t_graph_point_ms": 1486.9637999994816,
+      "match_level": "interpolated_batch",
+      "residual_group_key": "transformer:Transformer:L2_D128_H4_S64->10:transformer_baseline:interp_1_64",
+      "anchor_batches_used": [
+        16,
+        64
+      ],
+      "pooling_neighbourhood": [
+        1,
+        64
+      ],
+      "pooled_batch_sizes": [
+        2,
+        6,
+        8,
+        12,
+        24,
+        48
+      ],
+      "extrapolated": false,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 2.9440316666659783,
+        "lower_ms": 2.39959593325603,
+        "upper_ms": 3.6119924751544743,
+        "expansion_factor": 1.2268864211114074,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 1.4805193333328739,
+        "lower_ms": 0.36342292349544214,
+        "upper_ms": 6.031368289292591,
+        "expansion_factor": 4.073819337242335,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 6.4444666666076955,
+        "lower_ms": 4.0007305347079,
+        "upper_ms": 10.380891753823144,
+        "expansion_factor": 1.6108224762201377,
+        "n_residuals": 30,
+        "valid": true,
+        "invalid_reason": null
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "cost_based_normal",
+      "reason_code": "NORMAL_BELOW_SAFETY_MARGIN",
+      "confidence": {
+        "level": "HIGH",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": true,
+        "all_intervals_valid": true,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": true,
+        "blocking_reasons": []
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": 2399.59593325603,
+      "t_normal_upper_ms": 3611.9924751544745,
+      "t_graph_lower_ms": 367.42365403015003,
+      "t_graph_upper_ms": 6041.749181046415,
+      "safety_margin_ms": 119.9797966628015,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Selected Normal CUDA (NORMAL_BELOW_SAFETY_MARGIN, confidence=HIGH, N=1000): conservative Graph bound + 5% margin did not beat Normal lower bound."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.824800+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": null,
+      "expected_replays": 1
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 3.0238210000015897,
+      "l_graph_ms": 2.925973999999769,
+      "c_setup_ms": 7.25760000000264,
+      "expected_replays": 1,
+      "t_normal_point_ms": 3.0238210000015897,
+      "t_graph_point_ms": 10.183574000002409,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 3.0238210000015897,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 2.925973999999769,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 7.25760000000264,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.832791+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": null,
+      "expected_replays": 10
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 3.0238210000015897,
+      "l_graph_ms": 2.925973999999769,
+      "c_setup_ms": 7.25760000000264,
+      "expected_replays": 10,
+      "t_normal_point_ms": 30.238210000015897,
+      "t_graph_point_ms": 36.51734000000033,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 3.0238210000015897,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 2.925973999999769,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 7.25760000000264,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 10,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=10): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.839985+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": null,
+      "expected_replays": 100
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 3.0238210000015897,
+      "l_graph_ms": 2.925973999999769,
+      "c_setup_ms": 7.25760000000264,
+      "expected_replays": 100,
+      "t_normal_point_ms": 302.38210000015897,
+      "t_graph_point_ms": 299.85499999997955,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 3.0238210000015897,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 2.925973999999769,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 7.25760000000264,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 100,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=100): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  },
+  {
+    "schema_version": 2,
+    "timestamp_utc": "2026-12-20T16:55:11.848404+00:00",
+    "workload": {
+      "workload_family": "transformer",
+      "model_signature": "Transformer:L2_D128_H4_S64->10",
+      "architecture_variant": "transformer_baseline",
+      "input_shape": [
+        128,
+        64
+      ],
+      "batch_size": 128,
+      "dtype": "torch.int64",
+      "parameter_count": 402698,
+      "input_elements": 8192,
+      "sequence_length": null,
+      "expected_replays": 1000
+    },
+    "source_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "target_hardware": {
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "compute_capability": "8.6",
+      "total_vram_mb": 4096,
+      "pytorch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "device_index": 0,
+      "device_type": "cuda",
+      "driver_version": "581.29",
+      "python_version": "3.14.7",
+      "slug": "rtx2050",
+      "key": "NVIDIA GeForce RTX 2050|cc=8.6|vram=4096MB|torch=2.14.1+cu130|cuda=13.0|dev=cuda:0"
+    },
+    "profile_id": "rtx2050_v5_exact_per_batch_20261220T163528Z",
+    "profile_sha256": "EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3",
+    "prediction": {
+      "l_normal_ms": 3.0238210000015897,
+      "l_graph_ms": 2.925973999999769,
+      "c_setup_ms": 7.25760000000264,
+      "expected_replays": 1000,
+      "t_normal_point_ms": 3023.8210000015897,
+      "t_graph_point_ms": 2933.231599999772,
+      "match_level": "extrapolated_batch",
+      "residual_group_key": null,
+      "anchor_batches_used": [
+        64
+      ],
+      "pooling_neighbourhood": null,
+      "pooled_batch_sizes": [],
+      "extrapolated": true,
+      "is_unseen_architecture": false
+    },
+    "intervals": {
+      "normal_per_replay": {
+        "component": "normal_per_replay",
+        "point_ms": 3.0238210000015897,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_per_replay": {
+        "component": "graph_per_replay",
+        "point_ms": 2.925973999999769,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      },
+      "graph_capture_setup": {
+        "component": "graph_capture_setup",
+        "point_ms": 7.25760000000264,
+        "lower_ms": null,
+        "upper_ms": null,
+        "expansion_factor": null,
+        "n_residuals": 0,
+        "valid": false,
+        "invalid_reason": "INSUFFICIENT_CALIBRATION"
+      }
+    },
+    "decision": {
+      "selected_strategy": "Normal CUDA",
+      "decision_category": "uncertainty_fallback",
+      "reason_code": "BATCH_EXTRAPOLATED",
+      "confidence": {
+        "level": "LOW",
+        "hardware_match_status": "EXACT_NATIVE",
+        "is_cross_gpu_transfer": false,
+        "has_sufficient_residuals": false,
+        "all_intervals_valid": false,
+        "architecture_matched": true,
+        "batch_in_calibrated_range": false,
+        "blocking_reasons": [
+          "BATCH_EXTRAPOLATED",
+          "INSUFFICIENT_CALIBRATION"
+        ]
+      },
+      "expected_replays": 1000,
+      "t_normal_lower_ms": null,
+      "t_normal_upper_ms": null,
+      "t_graph_lower_ms": null,
+      "t_graph_upper_ms": null,
+      "safety_margin_ms": null,
+      "conservative_inequality_passed": false
+    },
+    "human_explanation": "Fallback to Normal CUDA (BATCH_EXTRAPOLATED, confidence=LOW, N=1000): BATCH_EXTRAPOLATED, INSUFFICIENT_CALIBRATION."
+  }
+]

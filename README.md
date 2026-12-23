@@ -1,269 +1,1042 @@
-# Reducing AI Inference Overhead with CUDA Graphs
+# Confidence-Aware, Hardware-Specific Adaptive CUDA Execution
 
-A Parallel and GPU Computing project comparing normal PyTorch CUDA inference with CUDA Graph capture and replay on an NVIDIA GeForce RTX 5060 Ti.
+### An Intelligent Framework for Selecting Between Normal CUDA Execution and CUDA Graph Replay for AI Inference
 
-## Team Members
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.14-blue?logo=python](https://img.shields.io/badge/Python-3.14-blue?logo=python)" alt="Python"/>   \<img src="[https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch](https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch)" alt="PyTorch"/>   \<img src="[https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia](https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia)" alt="CUDA"/>   \<img src="[https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)" alt="Windows"/>   \<img src="[https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit)" alt="Streamlit"/> \</p>
 
-| Name | USN |
-|---|---|
-| Abhijit R H | 01FE25BCI709 |
-| Sagar P M | 01FE25BCI712 |
-| Chaitra V | 01FE25BCI706 |
-| Ishani Goudar | 01FE22BCI009 |
+---
 
-## Project Objective
+## 1. Project Overview
 
-Investigate whether CUDA Graphs reduce repeated host-side GPU launch overhead during PyTorch model inference. The same MLP workload is executed using normal CUDA and CUDA Graph replay across different batch sizes. We measure GPU-event latency, synchronized wall-clock latency and throughput, validate output consistency, and collect system-level GPU monitoring data.
+AI inference involves executing trained machine learning and deep learning models to generate predictions. When these models run on NVIDIA GPUs, execution overhead can become a significant part of the total inference time.
 
-## Problem Statement
+Traditional PyTorch CUDA execution launches GPU operations individually. Every operation may involve CPU-side launch overhead, which becomes particularly noticeable when a model contains many small operations.
 
-A model inference pass can contain several short GPU operations. During normal eager execution, the host repeatedly dispatches and launches these operations. For small workloads, repeated host-side launch and dispatch overhead can contribute noticeably to end-to-end latency. CUDA Graphs capture a sequence of GPU operations and replay it, reducing repeated host submission work.
+**CUDA Graphs** provide a way to reduce this overhead by capturing a sequence of GPU operations and replaying them as a single graph.
 
-## Hardware and Software Environment
+However, CUDA Graphs are not always faster.
 
-| Component | Configuration |
-|---|---|
-| GPU | NVIDIA GeForce RTX 5060 Ti |
-| GPU memory | 16 GB (16,311 MiB reported by `nvidia-smi`) |
-| NVIDIA driver | 621.24 |
-| CUDA Toolkit compiler | 13.5.37 |
-| PyTorch | 2.11.0+cu130 |
-| PyTorch CUDA runtime | 13.0 |
-| Python | 3.11.9 (64-bit) |
-| Operating system | Windows, WDDM driver model |
+Graph capture introduces an initial setup cost, and the benefit of replay depends on several factors:
 
-## Model Architecture
+- Model architecture.
+- Batch size.
+- Number of expected repetitions.
+- GPU hardware.
+- Kernel execution time.
+- Graph capture overhead.
+- Software and hardware compatibility.
 
-The benchmark uses a feed-forward MLP with three hidden linear layers and ReLU activations.
+Our project develops a **confidence-aware, hardware-specific adaptive execution framework** that decides whether to use Normal CUDA execution or CUDA Graph replay.
 
-```text
-Input: 512 features
-       |
-Linear: 512 -> 512
-       |
-      ReLU
-       |
-Linear: 512 -> 512
-       |
-      ReLU
-       |
-Linear: 512 -> 512
-       |
-      ReLU
-       |
-Linear: 512 -> 10
-       |
-Output: 10 values
+Instead of blindly selecting CUDA Graphs, the framework estimates the total execution cost of both methods, considers prediction uncertainty, and selects CUDA Graphs only when the predicted benefit is sufficiently reliable.
+
+The project also includes an interactive research and inference dashboard for live GPU execution, model testing, performance analysis and historical research visualization.
+
+## 2. Problem Statement
+
+CUDA Graphs can improve inference performance by reducing CPU launch overhead. However, their benefits vary across workloads and hardware configurations.
+
+A strategy that performs well on one GPU may not perform equally well on another GPU.
+
+Similarly, a configuration that benefits from CUDA Graph replay at a small batch size may not benefit at a larger batch size or when the number of repetitions is low.
+
+A fixed execution strategy cannot reliably handle all these conditions.
+
+The main problem addressed by this project is:
+
+**How can an AI inference system automatically select the most suitable GPU execution strategy while considering hardware differences, workload characteristics, graph capture overhead and prediction uncertainty?**
+
+## 3. Project Objectives
+
+1. Compare Normal CUDA execution with CUDA Graph replay.
+2. Study the impact of batch size and repetition count on execution performance.
+3. Support multiple neural network architectures.
+4. Develop a hardware-specific workload performance prediction mechanism.
+5. Estimate uncertainty in predicted execution costs.
+6. Introduce confidence-aware adaptive execution.
+7. Prefer safe Normal CUDA execution when the predicted Graph benefit is uncertain.
+8. Evaluate the framework on different NVIDIA GPUs.
+9. Develop a dashboard for live execution and research analytics.
+10. Preserve reproducible experimental evidence and independently evaluate held-out configurations.
+
+## 4. Understanding CUDA Graphs
+
+### 4.1 Normal CUDA Execution
+
+In normal PyTorch CUDA execution, operations are launched individually.
+
+For example, a neural network may perform:
+
+1. Matrix multiplication.
+2. Activation function.
+3. Another matrix multiplication.
+4. Normalization.
+5. Output calculation.
+
+Each operation may require CPU-side launch activity before the GPU executes it.
+
+For workloads containing many small operations, this launch overhead can become significant.
+
+### 4.2 CUDA Graph Execution
+
+CUDA Graphs allow a sequence of GPU operations to be captured and replayed.
+
+The process is:
+
+1. Perform warmup operations.
+2. Capture the GPU operations into a CUDA Graph.
+3. Complete the capture process.
+4. Replay the captured graph for subsequent executions.
+
+Instead of repeatedly launching individual operations from the CPU, the system replays the captured sequence.
+
+\<image-placeholder />
+
+### 4.3 Normal CUDA vs CUDA Graph
+
+| Feature             | Normal CUDA           | CUDA Graph                                |
+| ------------------- | --------------------- | ----------------------------------------- |
+| Operation launching | Individual launches   | Captured graph replay                     |
+| Initial setup       | Normal initialization | Graph capture required                    |
+| CPU launch overhead | Generally higher      | Generally lower                           |
+| Capture overhead    | Not applicable        | Present                                   |
+| Input shapes        | Flexible              | Usually requires compatible static shapes |
+| Best use case       | Flexible workloads    | Repeated compatible workloads             |
+
+**Important:** CUDA Graphs do not guarantee faster execution. Their benefit depends on whether the replay savings compensate for capture and setup costs.
+
+## 5. Proposed System
+
+Our solution uses a hardware-specific adaptive execution architecture.
+
+The system follows these steps:
+
+1. Identify the GPU and software environment.
+2. Identify the workload architecture and configuration.
+3. Retrieve the corresponding hardware-specific performance profile.
+4. Predict Normal CUDA and CUDA Graph execution costs.
+5. Estimate uncertainty around the predictions.
+6. Calculate confidence.
+7. Apply conservative decision conditions.
+8. Select CUDA Graph or Normal CUDA.
+9. Execute the workload.
+10. Record execution metrics and explain the decision.
+
+### 5.1 System Architecture
+
+```mermaid
+flowchart TD
+    A["User Workload"] --> B["Hardware Detection"]
+    B --> C["Workload Profiling"]
+    C --> D["Hardware-Specific Profile"]
+    D --> E["Latency Prediction"]
+    E --> F["Uncertainty Estimation"]
+    F --> G["Confidence Estimation"]
+    G --> H{"Confidence HIGH?"}
+    H -->|Yes| I{"Conservative Cost Test"}
+    H -->|No| J["Normal CUDA"]
+    I -->|Graph is Safely Cheaper| K["CUDA Graph"]
+    I -->|Otherwise| J
+    K --> L["Execution and Validation"]
+    J --> L
+    L --> M["Metrics and Decision Explanation"]
+    M --> N["Dashboard and Research Analytics"]
 ```
 
-## Benchmark Methodology
+### 5.2 Main Components
 
-- **Execution methods:** Normal PyTorch CUDA inference and CUDA Graph capture/replay.
-- **Batch sizes:** 1, 16, 64, 256 and 1024.
-- **Warm-up:** 50 iterations for each execution path and batch size.
-- **Timed iterations:** 500 iterations per trial.
-- **Trials:** Seven trials per method and batch size.
-- **Measurement order:** Normal CUDA and CUDA Graph order alternated between trials.
-- **GPU timing:** CUDA events measured elapsed time on the GPU stream.
-- **Wall-clock timing:** `time.perf_counter()` around synchronized execution measured elapsed time from the host caller's perspective.
-- **Output validation:** `torch.testing.assert_close` used `rtol=1e-4` and `atol=1e-5`; validation passed for all five batch sizes.
-- **Statistics:** Median, mean, standard deviation and 95th percentile were calculated from trial measurements.
+| Component             | Responsibility                               |
+| --------------------- | -------------------------------------------- |
+| Hardware Matcher      | Identifies and checks GPU compatibility      |
+| Workload Profiler     | Collects workload characteristics            |
+| Latency Predictor     | Predicts execution latency                   |
+| Calibration Manager   | Loads and manages calibration profiles       |
+| Uncertainty Estimator | Calculates conservative prediction intervals |
+| Confidence Estimator  | Assigns HIGH, MEDIUM or LOW confidence       |
+| Decision Engine       | Selects Normal CUDA or CUDA Graph            |
+| Adaptive Executor     | Executes the selected strategy               |
+| Dashboard             | Displays live results and research analytics |
 
-Throughput is calculated as total inputs processed divided by elapsed seconds. Wall-clock speedup is calculated as median normal CUDA wall-clock latency divided by median CUDA Graph wall-clock latency.
+## 6. Mathematical Foundation
 
-## Benchmark Results
+The framework compares the total estimated cost of Normal CUDA and CUDA Graph execution.
 
-Median wall-clock latency per inference iteration from the completed benchmark:
+### 6.1 Important Variables
 
-| Batch size | Normal CUDA (ms) | CUDA Graph (ms) | Speedup | Latency reduction |
-|---:|---:|---:|---:|---:|
-| 1 | 0.17892 | 0.02595 | 6.90x | 85.50% |
-| 16 | 0.17337 | 0.02841 | 6.10x | 83.61% |
-| 64 | 0.17357 | 0.03255 | 5.33x | 81.25% |
-| 256 | 0.14670 | 0.08504 | 1.73x | 42.03% |
-| 1024 | 0.20168 | 0.18003 | 1.12x | 10.74% |
+| Symbol     | Meaning                                     |
+| ---------- | ------------------------------------------- |
+| (B)        | Batch size                                  |
+| (N)        | Expected number of repetitions              |
+| (\hat L_n) | Predicted Normal CUDA latency per execution |
+| (\hat L_g) | Predicted CUDA Graph replay latency         |
+| (\hat C_g) | Predicted graph capture/setup cost          |
+| (\hat T_n) | Estimated total Normal CUDA cost            |
+| (\hat T_g) | Estimated total Graph cost                  |
+| (\Delta)   | Predicted cost difference                   |
 
-## Performance Graphs
+### 6.2 Normal CUDA Total Cost
 
-These images are embedded directly from the repository's `graphs/` directory and render on GitHub when the image files are committed at the matching paths.
+Normal CUDA executes the workload repeatedly.
 
-### 1. Inference latency comparison
+[
+\boxed{\hat T_n=N\hat L_n}
+]
 
-![Inference latency comparison](graphs/latency_comparison.png)
+### 6.3 CUDA Graph Total Cost
 
-### 2. CUDA Graph speedup
+CUDA Graph execution includes initial capture/setup cost and repeated graph replay.
 
-![CUDA Graph speedup](graphs/speedup.png)
+[
+\boxed{\hat T_g=\hat C_g+N\hat L_g}
+]
 
-### 3. Inference throughput comparison
+### 6.4 Predicted Benefit
 
-![Inference throughput comparison](graphs/throughput_comparison.png)
+The difference between the two predicted costs is:
 
-### 4. GPU utilization monitoring
+[
+\boxed{\Delta=\hat T_n-\hat T_g}
+]
 
-![GPU utilization during the monitoring interval](graphs/gpu_utilization.png)
+Interpretation:
 
-### 5. GPU memory monitoring
+- If (\Delta>0), CUDA Graph is predicted to be faster.
+- If (\Delta<0), Normal CUDA is predicted to be faster.
+- If (\Delta) is close to zero, the predicted advantage may not justify switching.
 
-![GPU memory usage during the monitoring interval](graphs/gpu_memory.png)
+### 6.5 Why Repetition Count Matters
 
-## GPU Monitoring
+Consider this illustrative example:
 
-A separate `nvidia-smi` monitoring process sampled system-level GPU metrics during the monitoring interval.
+| Parameter            | Value |
+| -------------------- | ----: |
+| Normal CUDA latency  | 10 ms |
+| Graph replay latency |  4 ms |
+| Graph capture cost   | 30 ms |
 
-| Metric | Average | Maximum |
-|---|---:|---:|
-| GPU utilization | 9.85% | 99% |
-| GPU memory used | 1,152.1 MiB | 1,441 MiB |
-| GPU temperature | 41.18 °C | 60.36 °C |
-| GPU power draw | 19.94 W | 172.33 W |
+For (N=1):
 
-**Interpretation note:** These readings cover the full monitoring window, including idle periods and possible activity from other processes. They are not isolated measurements for normal CUDA and CUDA Graph phases, so they cannot establish a per-method utilization, power or energy-efficiency advantage.
+[
+T_n=1\times10=10\text{ ms}
+]
 
-## Project Structure
+[
+T_g=30+(1\times4)=34\text{ ms}
+]
+
+Normal CUDA is faster.
+
+For (N=100):
+
+[
+T_n=100\times10=1000\text{ ms}
+]
+
+[
+T_g=30+(100\times4)=430\text{ ms}
+]
+
+CUDA Graph is faster.
+
+This demonstrates why a fixed execution strategy is insufficient.
+
+## 7. Confidence-Aware Decision Making
+
+A simple latency prediction is not enough. Predictions may be inaccurate because of measurement variation, hardware differences and unseen workload configurations.
+
+Our framework uses prediction intervals and conservative cost bounds.
+
+### 7.1 Prediction Intervals
+
+Instead of predicting only one latency value, the framework estimates a range.
+
+For example:
+
+Normal CUDA:
+
+[
+T_n\in[T_n^-,T_n^+]
+]
+
+CUDA Graph:
+
+[
+T_g\in[T_g^-,T_g^+]
+]
+
+The framework uses conservative bounds:
+
+[
+T_n^-=N L_n^-
+]
+
+[
+T_g^+=C_g^++N L_g^+
+]
+
+### 7.2 Safety Margin
+
+A 5% safety margin is applied:
+
+[
+M=0.05T_n^-
+]
+
+### 7.3 Conservative Graph Selection Rule
+
+CUDA Graph is selected only when:
+
+[
+\boxed{T_g^+ + M < T_n^-}
+]
+
+Additionally, confidence must be HIGH and all compatibility and calibration requirements must be satisfied.
+
+If these conditions are not met, the framework selects Normal CUDA.
+
+### 7.4 Confidence Levels
+
+| Confidence | Meaning                                                                       | Action                                             |
+| ---------- | ----------------------------------------------------------------------------- | -------------------------------------------------- |
+| HIGH       | Sufficient compatible native evidence and reliable bounds                     | Graph may be selected if the cost condition passes |
+| MEDIUM     | Predicted benefit exists, but evidence is incomplete or uncertain             | Normal CUDA                                        |
+| LOW        | Missing profile, unsupported workload, extrapolation or insufficient evidence | Normal CUDA                                        |
+
+Transferred hardware profiles are restricted and cannot qualify for HIGH confidence.
+
+### 7.5 Residual-Based Uncertainty Estimation
+
+The framework uses multiplicative log-space residuals:
+
+[
+r=\ln\left(\frac{y}{\hat y}\right)
+]
+
+Where:
+
+- (y) is the observed measurement.
+- (\hat y) is the predicted measurement.
+
+A split-conformal quantile is calculated from independent calibration residuals.
+
+For a 90% marginal interval:
+
+[
+k=\lceil(n+1)\times0.90\rceil
+]
+
+The corresponding absolute residual quantile is:
+
+[
+q=|r|\_{(k)}
+]
+
+The multiplicative factor is:
+
+[
+F=e^q
+]
+
+The prediction interval becomes:
+
+[
+\boxed{\left[\frac{\hat y}{F},\hat yF\right]}
+]
+
+The implementation requires at least 30 independent residual observations per component.
+
+**Research limitation:** Marginal 90% intervals do not automatically guarantee 90% joint coverage across multiple components. Empirical coverage must be evaluated on held-out data.
+
+## 8. Experimental Methodology
+
+The project supports three workload families:
+
+### 8.1 MLP
+
+Multi-Layer Perceptron models use fully connected layers.
+
+They are useful for studying workloads dominated by matrix multiplication and activation operations.
+
+### 8.2 CNN
+
+Convolutional Neural Networks process spatial features through convolution operations.
+
+They help evaluate workloads with different GPU kernel characteristics.
+
+### 8.3 Transformer
+
+Transformer workloads use attention and feed-forward operations.
+
+They help evaluate execution behavior in models with more complex computational patterns.
+
+### 8.4 Experimental Data Separation
+
+The framework uses three separate datasets:
+
+| Dataset | Purpose                                               |
+| ------- | ----------------------------------------------------- |
+| D_fit   | Fit the latency prediction model                      |
+| D_res   | Estimate prediction uncertainty                       |
+| D_eval  | Evaluate final performance on held-out configurations |
+
+This separation helps prevent evaluation leakage.
+
+The final held-out evaluation contains 36 configurations and 252 raw trials per GPU.
+
+### 8.5 Workload Configuration
+
+The experimental configurations vary:
+
+- Model architecture.
+- Batch size.
+- Expected repetitions.
+- GPU hardware.
+
+The evaluation includes both known configurations and configurations not directly represented by the fitting anchors.
+
+## 9. Hardware Configuration
+
+The framework was evaluated on two NVIDIA GPUs.
+
+### RTX 2050
+
+| Specification      | Value                   |
+| ------------------ | ----------------------- |
+| GPU                | NVIDIA GeForce RTX 2050 |
+| VRAM               | 4 GB                    |
+| Compute Capability | 8.6                     |
+| Driver             | 581.29                  |
+| CUDA Runtime       | 13.0                    |
+| PyTorch            | 2.14.1+cu130            |
+| Python             | 3.14.7                  |
+
+### RTX 5060 Ti
+
+| Specification      | Value                      |
+| ------------------ | -------------------------- |
+| GPU                | NVIDIA GeForce RTX 5060 Ti |
+| VRAM               | 16 GB                      |
+| Compute Capability | 12.0                       |
+| Driver             | 610.88                     |
+| CUDA Runtime       | 13.0                       |
+| PyTorch            | 2.14.1+cu130               |
+| Python             | 3.12.10                    |
+
+The two GPUs have different hardware characteristics. Therefore, each GPU uses its own native calibration profile.
+
+## 10. Evaluation Results
+
+The following results come from the frozen held-out evaluation.
+
+### 10.1 Overall Comparison
+
+| Metric                        | RTX 2050 | RTX 5060 Ti |
+| ----------------------------- | -------: | ----------: |
+| Evaluated configurations      |       36 |          36 |
+| Raw evaluation trials         |      252 |         252 |
+| Decision accuracy             |   72.22% |      66.67% |
+| Correct decisions             |       26 |          24 |
+| Harmful Graph selections      |        0 |           0 |
+| Conservative Normal decisions |       10 |          12 |
+| Graph selection rate          |   25.00% |      27.78% |
+| Actual Graph win rate         |   52.78% |      61.11% |
+| Mean normalized regret        |   26.04% |      23.62% |
+| Median normalized regret      |    0.00% |       0.00% |
+
+### 10.2 Understanding Decision Accuracy
+
+Decision accuracy measures how often the selected execution strategy matches the strategy that actually has the lower measured total cost.
+
+[
+Accuracy=\frac{\text{Correct Decisions}}{\text{Total Configurations}}\times100
+]
+
+RTX 2050:
+
+[
+\frac{26}{36}\times100=72.22%
+]
+
+RTX 5060 Ti:
+
+[
+\frac{24}{36}\times100=66.67%
+]
+
+A higher accuracy does not necessarily mean lower overall regret because the cost of individual incorrect decisions can vary significantly.
+
+### 10.3 Harmful and Conservative Decisions
+
+**Harmful Graph selection:** CUDA Graph is selected, but Normal CUDA is actually faster.
+
+**Conservative Normal selection:** Normal CUDA is selected, even though CUDA Graph would have been faster.
+
+| GPU         | Harmful Graph | Conservative Normal |
+| ----------- | ------------: | ------------------: |
+| RTX 2050    |             0 |                  10 |
+| RTX 5060 Ti |             0 |                  12 |
+
+The framework avoided harmful Graph selections in both held-out evaluations, but it also missed some opportunities to use faster Graph execution.
+
+This is an important safety-performance trade-off.
+
+### 10.4 Regret
+
+Regret measures the extra execution cost caused by selecting a strategy that was not the fastest.
+
+For configuration (i):
+
+[
+Regret_i=T\_{\text{selected},i}-T\_{\text{best},i}
+]
+
+Total regret:
+
+[
+\boxed{Regret\_{\text{total}}=\sum_i Regret_i}
+]
+
+The normalized regret for a configuration is:
+
+[
+NormalizedRegret_i=
+\frac{T\_{\text{selected},i}-T\_{\text{best},i}}
+{T\_{\text{best},i}}\times100
+]
+
+| Metric                 |     RTX 2050 | RTX 5060 Ti |
+| ---------------------- | -----------: | ----------: |
+| Total regret           | 1309.8393 ms | 217.3509 ms |
+| Mean regret            |   36.3844 ms |   6.0375 ms |
+| Maximum regret         |  638.8130 ms |  59.4553 ms |
+| Mean normalized regret |       26.04% |      23.62% |
+
+**Important:** Absolute regret in milliseconds should not be compared directly across GPUs as a measure of overall model quality. Hardware latency scales differ, and the RTX 2050 result includes a large individual outlier.
+
+The largest RTX 2050 regret occurred in the CNN baseline at batch size 32 and repetition count 1000.
+
+### 10.5 Confidence Interval Coverage
+
+Coverage measures how often the actual measured value falls inside the predicted uncertainty interval.
+
+| GPU         | Coverage metric | HIGH-confidence coverage |
+| ----------- | --------------- | -----------------------: |
+| RTX 2050    | Normal CUDA     |                   41.67% |
+| RTX 2050    | Graph E2E       |                   95.83% |
+| RTX 2050    | Joint           |                   41.67% |
+| RTX 5060 Ti | Normal CUDA     |                   79.17% |
+| RTX 5060 Ti | Graph E2E       |                  100.00% |
+| RTX 5060 Ti | Joint           |                   79.17% |
+
+These results show that prediction uncertainty remains an important limitation.
+
+The observed Normal CUDA coverage is below the intended 90% marginal target on both GPUs. The RTX 2050 results show particularly poor Normal CUDA coverage.
+
+Therefore, the confidence intervals should not be described as achieving their intended coverage guarantee.
+
+### 10.6 Graph Selection vs Actual Graph Win Rate
+
+The framework selected CUDA Graph less frequently than the number of configurations where Graph was actually faster.
+
+| GPU         | Graph selected | Graph actually faster |
+| ----------- | -------------: | --------------------: |
+| RTX 2050    |         25.00% |                52.78% |
+| RTX 5060 Ti |         27.78% |                61.11% |
+
+This illustrates the conservative behavior of the decision engine.
+
+It prioritizes avoiding harmful Graph selections over maximizing Graph usage.
+
+## 11. Research Graphs and Visualizations
+
+The repository contains generated charts for the individual GPU evaluations and cross-GPU comparison.
+
+### 11.1 Cross-GPU Decision Accuracy
+
+
+
+This graph compares the percentage of correct adaptive execution decisions on both GPUs.
+
+### 11.2 Harmful vs Conservative Decisions
+
+
+
+This graph highlights the safety-performance trade-off.
+
+A harmful Graph decision can increase execution time, while a conservative Normal decision can miss a possible performance improvement.
+
+### 11.3 Normalized Regret Comparison
+
+
+
+Normalized regret expresses the additional cost relative to the fastest measured execution strategy.
+
+This makes comparison more meaningful across hardware with different latency scales.
+
+### 11.4 Confidence Distribution
+
+
+
+This graph shows how the framework distributes configurations across confidence levels.
+
+### 11.5 High-Confidence Interval Coverage
+
+
+
+This graph evaluates whether measured execution costs fall within the predicted uncertainty intervals.
+
+### 11.6 Workload-Normalized Regret
+
+
+
+This visualization compares regret across the different workload families.
+
+### 11.7 Graph Selection vs Actual Win Rate
+
+
+
+This graph compares how frequently the framework selected Graph execution against how frequently Graph execution was actually faster.
+
+### 11.8 Individual GPU Analysis
+
+Additional analysis charts are available in:
+
+- `graphs/v5/rtx2050/`
+- `graphs/v5/rtx5060ti/`
+
+These contain the individual GPU evaluation visualizations.
+
+## 12. Performance Metrics Explained
+
+This section summarizes the main metrics used in the project.
+
+| Metric                        | What it measures                                                     | Why it matters                              |
+| ----------------------------- | -------------------------------------------------------------------- | ------------------------------------------- |
+| Latency                       | Time required to execute a workload                                  | Measures execution speed                    |
+| Throughput                    | Number of workloads processed per unit time                          | Measures processing capacity                |
+| Speedup                       | Relative improvement of one execution method over another            | Quantifies performance improvement          |
+| Graph Capture Cost            | Time required to capture and prepare a CUDA Graph                    | Measures initial Graph overhead             |
+| Graph Replay Latency          | Time required for one Graph replay                                   | Measures repeated execution cost            |
+| Graph E2E Latency             | Capture cost plus replay execution cost                              | Measures total Graph cost                   |
+| Decision Accuracy             | Percentage of correct strategy selections                            | Evaluates the adaptive decision engine      |
+| Harmful Graph Selection       | Graph selected when Normal CUDA is faster                            | Measures risky decisions                    |
+| Conservative Normal Selection | Normal CUDA selected when Graph is faster                            | Measures missed optimization opportunities  |
+| Regret                        | Additional cost compared with the fastest measured strategy          | Measures decision inefficiency              |
+| Normalized Regret             | Regret expressed as a percentage of the best measured cost           | Enables relative comparison                 |
+| Prediction Interval Coverage  | Percentage of observations inside predicted bounds                   | Evaluates uncertainty estimation            |
+| Confidence Level              | Reliability category assigned to a decision                          | Controls whether Graph selection is allowed |
+| GPU Utilization               | Percentage of GPU processing activity                                | Helps understand GPU workload activity      |
+| VRAM Usage                    | GPU memory occupied during execution                                 | Helps identify memory requirements          |
+| Temperature                   | GPU operating temperature                                            | Helps monitor thermal conditions            |
+| Power Consumption             | Electrical power consumed by the GPU                                 | Helps characterize energy behavior          |
+| Output Equivalence            | Whether the two execution paths produce sufficiently similar outputs | Ensures execution correctness               |
+
+### 12.1 Latency
+
+Latency is the time required to complete an inference or workload execution.
+
+Lower latency generally means faster individual execution.
+
+### 12.2 Throughput
+
+Throughput measures the number of executions completed per second.
+
+[
+Throughput=\frac{\text{Number of Executions}}{\text{Total Time}}
+]
+
+Higher throughput means more work can be processed in a given time.
+
+### 12.3 Speedup
+
+Speedup compares Normal CUDA execution time with CUDA Graph execution time.
+
+[
+Speedup=\frac{T\_{\text{Normal}}}{T\_{\text{Graph}}}
+]
+
+Example:
+
+If Normal CUDA takes 100 ms and Graph E2E takes 25 ms:
+
+[
+Speedup=\frac{100}{25}=4\times
+]
+
+This means the Graph execution is four times faster for that measured comparison.
+
+### 12.4 Graph Capture Cost
+
+Graph capture cost is the initial time required to prepare the graph.
+
+It is important because a Graph may be slower for a small number of repetitions even when its replay latency is lower.
+
+### 12.5 Graph End-to-End Cost
+
+[
+T_g=C_g+NL_g
+]
+
+This includes the initial capture/setup cost and repeated graph execution.
+
+It provides a more complete comparison than replay latency alone.
+
+### 12.6 GPU Utilization
+
+GPU utilization indicates how actively the GPU is processing workloads.
+
+High utilization does not automatically mean better performance. It must be interpreted alongside latency and throughput.
+
+### 12.7 VRAM Usage
+
+VRAM is the memory available on the GPU.
+
+The framework monitors memory usage to understand resource requirements and avoid configurations that exceed available GPU memory.
+
+### 12.8 Output Equivalence
+
+Output equivalence checks whether Normal CUDA and CUDA Graph execution produce sufficiently similar results.
+
+The implementation uses numerical tolerances:
+
+[
+|Output_n-Output_g|\leq atol+rtol|Output_n|
+]
+
+This helps ensure that performance improvements do not come at the cost of incorrect outputs.
+
+## 13. Interactive Dashboard
+
+The project includes a Streamlit-based dashboard that combines live GPU execution with historical research analytics.
+
+### Dashboard Pages
+
+| Page                       | Description                                                        |
+| -------------------------- | ------------------------------------------------------------------ |
+| Overview                   | Project summary and GPU information                                |
+| Live Adaptive Execution    | Run workloads and inspect adaptive decisions                       |
+| Adaptive Decision Engine   | Understand confidence levels and decision logic                    |
+| GPU Monitor                | Monitor GPU utilization, memory, temperature and power             |
+| Research Analytics         | Explore frozen held-out evaluation results                         |
+| GPU Performance Comparison | Compare RTX 2050 and RTX 5060 Ti                                   |
+| Model Inference Lab        | Run pretrained image classification and synthetic tensor workloads |
+
+### 13.1 Model Inference Lab
+
+The Model Inference Lab supports:
+
+**Pretrained Image Classification**
+
+- Image upload.
+- MobileNetV3-Small.
+- ResNet-18.
+- Top-1 prediction.
+- Top-5 predictions.
+- Confidence scores.
+- Normal CUDA and CUDA Graph comparison.
+
+**Synthetic Tensor Workload Testing**
+
+- MLP.
+- CNN.
+- Transformer.
+- Batch size configuration.
+- Repetition configuration.
+- Adaptive execution.
+- Performance comparison.
+
+Image-classification benchmarking is labeled experimental and uncalibrated. It does not reuse unrelated synthetic-workload calibration profiles.
+
+### 13.2 Dashboard Theme
+
+The dashboard supports:
+
+- Light Mode.
+- Dark Mode.
+- Responsive layouts.
+- Interactive Plotly charts.
+- Experiment history.
+
+## 14. Live Inference Diagnostic Results
+
+The Model Inference Lab was tested on the RTX 2050.
+
+### MobileNetV3-Small
+
+| Metric            |     Result |
+| ----------------- | ---------: |
+| Execution status  |  COMPLETED |
+| Normal CUDA       | 387.159 ms |
+| Graph capture     |  25.195 ms |
+| Graph E2E         |  49.505 ms |
+| Speedup           |     7.821× |
+| Peak VRAM         |  29.15 MiB |
+| Output validation |     Passed |
+
+### Synthetic Workloads
+
+| Model       | Execution status | Graph speedup |
+| ----------- | ---------------- | ------------: |
+| MLP         | COMPLETED        |        5.356× |
+| CNN         | COMPLETED        |        6.724× |
+| Transformer | COMPLETED        |        5.238× |
+
+These are controlled live diagnostic measurements, not additional held-out research results. They should not be combined with the frozen evaluation metrics.
+
+## 15. Software Requirements
+
+The main technologies used include:
+
+| Technology  | Purpose                                |
+| ----------- | -------------------------------------- |
+| Python      | Main programming language              |
+| PyTorch     | Deep learning framework                |
+| CUDA        | GPU acceleration                       |
+| CUDA Graphs | Captured GPU execution                 |
+| Streamlit   | Interactive dashboard                  |
+| Plotly      | Interactive visualizations             |
+| Pandas      | Experimental data analysis             |
+| NumPy       | Numerical operations                   |
+| Matplotlib  | Research charts                        |
+| Torchvision | Pretrained image-classification models |
+| Pillow      | Image loading and processing           |
+| Pytest      | Automated testing                      |
+
+## 16. Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/4bhi10000/Reducing-AI-Inference-Overhead-with-CUDA-Graphs.git
+
+cd Reducing-AI-Inference-Overhead-with-CUDA-Graphs
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install Dependencies
+
+Use the repository's dependency file if available:
+
+```bash
+pip install -r requirements.txt
+```
+
+Ensure that the installed PyTorch build is compatible with the local NVIDIA driver and CUDA environment.
+
+### Step 4: Verify GPU Availability
+
+```python
+import torch
+
+print("PyTorch:", torch.__version__)
+print("CUDA Available:", torch.cuda.is_available())
+
+if torch.cuda.is_available():
+    print("GPU:", torch.cuda.get_device_name(0))
+    print("CUDA Runtime:", torch.version.cuda)
+```
+
+### Step 5: Start the Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Open:
 
 ```text
-CUDA-Graphs-AI-Inference-Optimization/
-├── scripts/
-│   ├── benchmark.py
-│   ├── generate_graphs.py
-│   └── analyze_gpu.py
+http://localhost:8501
+```
+
+### Step 6: Run Tests
+
+Run the dashboard tests:
+
+```bash
+pytest tests/test_v5_dashboard.py tests/test_model_inference_lab.py -v
+```
+
+Run the V5 framework tests:
+
+```bash
+pytest tests/v5 -v
+```
+
+**Note:** CUDA Graph experiments require a compatible NVIDIA GPU and CUDA-enabled PyTorch installation. CPU-only tests validate software behavior but do not establish GPU performance.
+
+## 17. Repository Structure
+
+The main project structure is organized as follows:
+
+```text
+Reducing-AI-Inference-Overhead-with-CUDA-Graphs/
+│
+├── dashboard/
+│   ├── app.py
+│   ├── components/
+│   │   ├── sidebar.py
+│   │   ├── overview.py
+│   │   ├── live_execution.py
+│   │   ├── decision_explainer.py
+│   │   ├── gpu_monitor.py
+│   │   ├── research_analytics.py
+│   │   ├── cross_gpu_comparison.py
+│   │   └── model_inference_lab.py
+│   │
+│   └── services/
+│       ├── v5_adapter.py
+│       ├── result_service.py
+│       └── inference_lab_service.py
+│
+├── engine/
+│   └── v5/
+│       ├── contracts.py
+│       ├── hardware_matcher.py
+│       ├── calibration_manager.py
+│       ├── latency_predictor.py
+│       ├── uncertainty_estimator.py
+│       ├── confidence_estimator.py
+│       ├── decision_engine.py
+│       └── v5_executor.py
+│
+├── models/
+│   ├── mlp.py
+│   ├── cnn.py
+│   └── transformer.py
+│
+├── benchmarks/
+│
+├── profiles/
+│   ├── rtx2050/
+│   └── rtx5060ti/
+│
 ├── results/
-│   ├── raw_results.csv
-│   ├── summary_results.csv
-│   ├── final_performance_table.csv
-│   ├── gpu_monitor.csv
-│   ├── gpu_analysis_summary.csv
-│   └── experiment_config.json
+│   └── v5/
+│       ├── rtx2050/
+│       └── rtx5060ti/
+│
 ├── graphs/
-│   ├── latency_comparison.png
-│   ├── speedup.png
-│   ├── throughput_comparison.png
-│   ├── gpu_utilization.png
-│   └── gpu_memory.png
-├── screenshots/
-│   ├── 01_environment_and_setup/
-│   ├── 02_benchmark_execution/
-│   └── README.txt
-├── report/
-│   └── CUDA_Graphs_Final_Project_Report.docx
-├── presentation/
-│   └── CUDA_Graphs_PGC_Project_Presentation.pptx
-├── README.md
-├── requirements.txt
-└── .gitignore
+│   └── v5/
+│       ├── rtx2050/
+│       ├── rtx5060ti/
+│       └── cross_gpu/
+│
+├── artifacts/
+│   └── v5/
+│
+├── reports/
+│
+├── tests/
+│   └── v5/
+│
+└── README.md
 ```
 
-Keep the local `venv/` directory out of GitHub. The structure above is the intended layout; include only files that exist in your final project.
+This is a representative structure; consult the repository for the complete current file tree.
 
-## Screenshots and Experiment Evidence
+## 18. Research Integrity and Reproducibility
 
-The images below are embedded using relative Markdown image paths. GitHub displays them directly in the README when the matching PNG files are committed at the exact paths shown.
+Reproducibility is an important part of this project.
 
-### Environment and setup screenshots
+The following practices were used:
 
-**01 — GPU detection with `nvidia-smi`**
+- Separate fitting, residual calibration and held-out evaluation data.
+- Hardware-specific calibration profiles.
+- Frozen calibration profiles for each GPU.
+- SHA-256 integrity verification.
+- Raw trial preservation.
+- Independent evaluation configurations.
+- Output equivalence validation.
+- Historical experiment preservation.
+- CPU-only automated testing.
+- Separation of live dashboard measurements from historical research evidence.
 
-![NVIDIA RTX 5060 Ti detection, driver and GPU memory](screenshots/01_environment_and_setup/01_gpu_detection_nvidia_smi.png)
+### Frozen Profile Checksums
 
-**02 — Python and CUDA Toolkit versions**
+**RTX 2050**
 
-![Python, pip and CUDA Toolkit versions](screenshots/01_environment_and_setup/02_python_and_cuda_toolkit_versions.png)
+```text
+EE26800B61198A7BF4D99B4BF0969D3206D612C535D3D432BAD796D614F681C3
+```
 
-**03 — Virtual environment and pip setup**
+**RTX 5060 Ti**
 
-![Virtual environment creation, activation and pip update](screenshots/01_environment_and_setup/03_virtual_environment_and_pip_setup.png)
+```text
+22280D5B800A9701532285C35BCDDC633D9F11CEC44D3E23E36A2D243132DDB5
+```
 
-**04 — PyTorch CUDA installation**
+These checksums identify the frozen calibration profiles used for the respective GPU evaluations.
 
-![PyTorch and torchvision CUDA wheel installation](screenshots/01_environment_and_setup/04_pytorch_cuda_installation.png)
+The evaluation datasets were kept separate from calibration data to prevent held-out evaluation leakage.
 
-**05 — PyTorch CUDA and GPU verification**
+## 19. Limitations and Future Improvements
 
-![PyTorch CUDA availability and GPU verification](screenshots/01_environment_and_setup/05_pytorch_cuda_gpu_verification.png)
+Although the framework demonstrates adaptive execution across multiple workload families and GPUs, several limitations remain.
 
-### Benchmark execution screenshots
+### Current Limitations
 
-**06 — Benchmark model and startup**
+1. Prediction interval coverage is below the intended 90% marginal target for Normal CUDA on both GPUs.
+2. The framework makes conservative decisions, missing some opportunities where CUDA Graph would have been faster.
+3. Unseen architectures and extrapolated batch sizes may receive LOW confidence.
+4. Only two GPU models were evaluated.
+5. More hardware platforms and workload families are needed to establish broader generalization.
+6. Image-classification workloads are experimental and do not yet have dedicated calibration profiles.
+7. Absolute latency and regret values depend on hardware and workload characteristics.
 
-![Benchmark startup, GPU details and MLP architecture](screenshots/02_benchmark_execution/06_benchmark_model_and_start.png)
+### Future Improvements
 
-**07 — Batch size 1 results**
+- Improve latency prediction accuracy.
+- Improve uncertainty calibration and empirical interval coverage.
+- Investigate the large RTX 2050 CNN regret outlier.
+- Expand hardware-specific calibration to more GPUs.
+- Support additional neural network architectures.
+- Add dedicated calibration for pretrained image-classification models.
+- Investigate more efficient confidence-aware decision policies.
+- Evaluate energy efficiency and power consumption alongside latency.
+- Improve reproducibility through automated benchmark orchestration.
 
-![Batch size 1 benchmark and output validation](screenshots/02_benchmark_execution/07_batch_size_1_results.png)
+## 20. Team Members
 
-**08 — Batch size 16 results**
+**Project Team**
 
-![Batch size 16 benchmark and output validation](screenshots/02_benchmark_execution/08_batch_size_16_results.png)
+| Name          | Role                             |
+| ------------- | -------------------------------- |
+| Abhijit R H   | Project development and research |
+| Sagar P M     | Project development and research |
+| Chaitra V     | Project development and research |
+| Ishani Goudar | Project development and research |
 
-**09 — Batch size 64 results**
+## 21. Conclusion
 
-![Batch size 64 benchmark and output validation](screenshots/02_benchmark_execution/09_batch_size_64_results.png)
+This project demonstrates that CUDA Graphs can improve AI inference performance by reducing repeated CPU-side GPU launch overhead. However, the benefit is dependent on workload characteristics, repetition count, graph capture cost and hardware configuration.
 
-**10 — Batch size 256 results**
+To address this problem, we developed a confidence-aware, hardware-specific adaptive CUDA execution framework.
 
-![Batch size 256 benchmark and output validation](screenshots/02_benchmark_execution/10_batch_size_256_results.png)
+The framework predicts the total execution costs of Normal CUDA and CUDA Graph replay, estimates uncertainty, and selects Graph execution only when the evidence supports a sufficiently safe performance improvement.
 
-**11 — Batch size 1024 and raw results saved**
+The held-out evaluation demonstrated that the framework avoided harmful Graph selections on both the NVIDIA RTX 2050 and RTX 5060 Ti. However, the conservative decision policy also resulted in missed optimization opportunities, and the observed prediction interval coverage revealed that uncertainty estimation still needs improvement.
 
-![Batch size 1024 benchmark and raw CSV save confirmation](screenshots/02_benchmark_execution/11_batch_size_1024_and_raw_results_saved.png)
+The project additionally provides a unified dashboard combining live GPU execution, pretrained image classification, synthetic workload testing, hardware monitoring and historical research analytics.
 
-> Add any separately captured final summary, GPU monitoring and graph screenshots using the same `![description](relative/path.png)` syntax. An image reference only renders if the image file is committed at that exact path.
+**The central contribution of this project is not simply making CUDA Graphs faster. It is developing an adaptive execution strategy that attempts to determine when CUDA Graphs are beneficial, when they are not, and when the available evidence is insufficient to make a confident decision.**
 
-## Commands and One-Line Explanations
+---
 
-Run commands from the project root in Windows Command Prompt.
-
-| Command | One-line explanation |
-|---|---|
-| `python --version` | Displays the installed Python version. |
-| `pip --version` | Displays the pip version and its Python installation path. |
-| `nvidia-smi` | Displays NVIDIA GPU, driver, memory, utilization and process information. |
-| `nvcc --version` | Displays the installed CUDA Toolkit compiler version. |
-| `python -m venv venv` | Creates an isolated Python virtual environment named `venv`. |
-| `venv\Scripts\activate` | Activates the project's virtual environment in Windows Command Prompt. |
-| `python -m pip install --upgrade pip` | Updates pip inside the active environment. |
-| `python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu130` | Installs the selected PyTorch and torchvision CUDA 13.0 wheels. |
-| `python -m pip install matplotlib pandas numpy` | Installs libraries used for plotting, CSV handling and numerical analysis. |
-| `python -c "import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"` | Verifies PyTorch, CUDA runtime, CUDA availability and detected GPU. |
-| `python scripts\benchmark.py` | Runs normal CUDA and CUDA Graph inference benchmarks for all configured batch sizes. |
-| `python scripts\generate_graphs.py` | Reads the benchmark summary CSV and generates latency, speedup and throughput graphs. |
-| `nvidia-smi --query-gpu=timestamp,name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw --format=csv -lms 500 -f results\gpu_monitor.csv` | Samples system-level GPU metrics every 500 ms and writes them to a CSV file. |
-| `python scripts\analyze_gpu.py` | Analyzes the saved GPU monitoring CSV and generates utilization and memory graphs. |
-| `type results\summary_results.csv` | Prints the aggregate benchmark summary in the terminal. |
-| `type results\gpu_analysis_summary.csv` | Prints the GPU monitoring summary in the terminal. |
-| `dir results` | Lists the generated result files. |
-| `git status` | Shows changed, untracked and staged files in the local Git repository. |
-| `git add .` | Stages project files for the next Git commit, subject to `.gitignore`. |
-| `git commit -m "Add CUDA Graph benchmark results and documentation"` | Creates a commit containing the staged project changes. |
-| `git push -u origin main` | Pushes the local `main` branch to the GitHub remote and sets its upstream. |
-
-### GPU monitoring procedure
-
-1. Open a second Command Prompt window and navigate to the project root.
-2. Start the `nvidia-smi` monitoring command shown above.
-3. Run `python scripts\benchmark.py` in the first terminal.
-4. After the benchmark completes, return to the monitoring terminal and press `Ctrl+C` to stop sampling.
-5. Run `python scripts\analyze_gpu.py` to summarize the saved monitoring data.
-
-## Conclusion
-
-The experiment compared normal PyTorch CUDA inference with CUDA Graph capture and replay for an MLP on an NVIDIA GeForce RTX 5060 Ti. Numerical output validation passed for all five batch sizes. In the reported run, CUDA Graph replay reduced median wall-clock latency at every tested batch size. The largest measured speedup was 6.90x at batch size 1, while the speedup was 1.12x at batch size 1024. The measured benefit decreased as batch size increased, consistent with host-side launch overhead representing a larger fraction of execution time for smaller workloads. CUDA Graphs reduce repeated host-side launch work; they do not make the underlying GPU kernels intrinsically faster.
-
-## Future Scope
-
-1. **More model architectures:** Evaluate CNNs, transformer blocks and other inference workloads.
-2. **Controlled profiling:** Use a GPU profiler to separate host launch overhead from GPU kernel execution time.
-3. **Isolated GPU monitoring:** Measure normal CUDA and CUDA Graph phases in separate controlled windows.
-4. **Repeated independent runs:** Repeat the experiment across multiple sessions to assess run-to-run variation.
-5. **Tail latency:** Measure P90, P95 and P99 latency under realistic inference conditions.
-6. **Energy analysis:** Measure energy per inference under controlled power-monitoring conditions.
-7. **More batch sizes and input shapes:** Explore a wider range of workload configurations.
-
-## Reproducibility Notes
-
-- Use the same PyTorch version, CUDA-enabled environment, model, input shape and benchmark settings to reproduce the reported run.
-- Do not upload `venv/`; recreate it using the setup commands.
-- Results are specific to this MLP, GPU, software stack and benchmark procedure.
-- GPU monitoring values are system-level samples, not isolated comparisons between execution methods.
-- Measurements may vary with system load, GPU clocks, background processes and thermal conditions.
+\<p align="center">
+&#x20; \<b>Confidence-Aware, Hardware-Specific Adaptive CUDA Execution\</b>
+&#x20; \<br/>
+&#x20; Intelligent GPU Execution for Reliable AI Inference
+&#x20; \<br/>\<br/>
+&#x20; Developed by the Project Team
+\</p>

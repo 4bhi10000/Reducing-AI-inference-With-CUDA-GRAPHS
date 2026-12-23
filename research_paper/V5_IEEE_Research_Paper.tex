@@ -1,0 +1,251 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{cite}
+
+\begin{document}
+
+\title{Confidence-Aware, Hardware-Specific Adaptive CUDA Execution for AI Inference}
+
+\author{
+\IEEEauthorblockN{[Author Name 1]\IEEEauthorrefmark{1}, [Author Name 2]\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}[Department Name], [Institution Name], [City, Country]\\
+Email: \{[author1], [author2]\}@[institution.edu]}
+}
+
+\maketitle
+
+\begin{abstract}
+Small-batch GPU inference in eager PyTorch execution is frequently bottlenecked by host-side kernel launch overhead rather than GPU arithmetic throughput. CUDA Graphs mitigate this overhead by capturing a static kernel sequence once and replaying it with a single host submission. However, unconditional CUDA Graph adoption can degrade end-to-end latency when capture/setup cost is not amortized over sufficient repetitions or when larger batches become compute-bound. We present the V5 confidence-aware, hardware-specific adaptive execution framework, a deterministic cost-based selector (not a machine-learning-trained classifier) that decides between Normal CUDA execution and CUDA Graph replay. V5 combines hardware fingerprinting, workload signature matching, split-conformal log-residual uncertainty intervals calibrated on $N_{\min}=30$ independent out-of-sample observations per component, strict confidence gating (\texttt{HIGH}, \texttt{MEDIUM}, \texttt{LOW}), and a conservative end-to-end cost dominance rule with a 5\% safety margin. Across 36 strictly held-out evaluation configurations (252 raw trials per GPU) on an NVIDIA GeForce RTX 2050 (4~GB) and an NVIDIA GeForce RTX 5060 Ti (16~GB), V5 achieved zero harmful CUDA Graph selections on both GPUs (0/36 each), 72.22\% accuracy on RTX 2050 (26.04\% mean normalized regret) and 66.67\% accuracy on RTX 5060 Ti (23.62\% mean normalized regret), with 0.00\% median normalized regret on both GPUs. We also report a critical empirical limitation: while \texttt{HIGH}-confidence Graph end-to-end interval coverage reached 95.83\% (RTX 2050) and 100.00\% (RTX 5060 Ti), \texttt{HIGH}-confidence Normal CUDA coverage fell below the 90\% nominal target (41.67\% and 79.17%), underscoring the limits of locally pooled batch interpolation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+CUDA Graphs, GPU inference, adaptive execution, uncertainty estimation, conformal prediction, hardware-aware scheduling.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Deep neural network inference on modern GPUs increasingly involves latency-sensitive workloads with small batch sizes and numerous lightweight kernels. In eager-mode frameworks such as PyTorch, each kernel invocation incurs host-side CPU dispatch, driver validation, and stream-submission latency. When individual kernel execution times are shorter than host dispatch latency, GPU streaming multiprocessors (SMs) experience idle gaps, limiting throughput and inflating tail latency.
+
+CUDA Graphs address this bottleneck by separating graph definition from execution~\cite{nvidia_cuda_graphs_guide,pytorch_cuda_graphs_blog}. A sequence of CUDA operations is captured once into an executable graph object and subsequently replayed via a single host call. Despite substantial speedups on launch-bound workloads, CUDA Graphs are not universally faster. Capturing and instantiating a graph incurs a one-time setup cost $C_g$, static tensor shape and buffer constraints require input-copy discipline, and compute-bound workloads (e.g., large-batch convolutions or attention layers) derive minimal per-replay benefit. Selecting CUDA Graphs unconditionally---or solely because steady-state replay latency $L_g$ is lower than eager latency $L_n$---can therefore produce net slowdowns when the repetition count $N$ is small.
+
+This paper introduces the \textbf{V5 confidence-aware, hardware-specific adaptive execution framework}. Rather than training a black-box machine-learning classifier, V5 formulates execution selection as a transparent, cost-based decision problem augmented with finite-sample split-conformal uncertainty bounds~\cite{lei2018distribution,angelopoulos2023conformal}. Our contributions are:
+\begin{enumerate}
+    \item A modular 10-stage adaptive execution architecture separating hardware fingerprinting, compatibility checking, hardware-specific calibration, point latency prediction, split-conformal interval estimation, confidence gating, and controlled execution with eager-versus-graph output equivalence verification.
+    \item A conservative end-to-end cost dominance rule requiring \texttt{HIGH} confidence (native hardware match, validated architecture/batch domain, $n \ge 30$ independent out-of-sample residuals per component) and a 5\% safety margin over worst-case Graph cost.
+    \item An independent, leakage-free evaluation across two architecturally distinct GPUs (NVIDIA RTX 2050 Ampere 4~GB and RTX 5060 Ti Blackwell 16~GB) over MLP, CNN, and Transformer workloads, reporting both zero-harm safety and candid empirical interval-coverage limitations.
+\end{enumerate}
+
+\section{Background and Related Work}
+\textbf{CUDA Execution and CUDA Graphs.} Standard CUDA stream execution submits kernels asynchronously from host to device, incurring per-launch CPU/driver overhead~\cite{nvidia_cuda_graphs_guide}. CUDA Graphs record stream operations into a static dependency graph that is instantiated once and launched repeatedly with reduced host overhead~\cite{pytorch_cuda_graphs_blog}. PyTorch~2 also integrates CUDA Graphs into graph compilation modes such as \texttt{reduce-overhead}~\cite{ansel2024pytorch2}, but static shape and memory-address constraints remain fundamental.
+
+\textbf{Adaptive Execution and Performance Prediction.} Prior adaptive execution systems often rely on point-estimate cost models or heuristic thresholds. Without explicit uncertainty quantification, point predictions near the break-even boundary or in extrapolated batch regimes risk harmful mispredictions.
+
+\textbf{Conformal Prediction.} Split conformal prediction~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2023conformal} provides distribution-free, finite-sample marginal coverage guarantees under exchangeability without parametric error assumptions. By computing nonconformity quantiles on strictly out-of-sample calibration residuals, V5 constructs multiplicative prediction intervals directly in log-latency space.
+
+\section{Problem Formulation}
+Consider an inference workload with batch size $B$ executed for $N \ge 1$ repetitions on a target GPU. Let $L_n$ denote the steady-state per-replay latency under Normal CUDA execution, $L_g$ denote the per-replay latency under cached CUDA Graph replay, and $C_g$ denote the one-time CUDA Graph capture/setup overhead. Under symmetric no-clone forward-pass semantics, the total end-to-end execution costs are:
+\begin{align}
+T_n(N) &= N \cdot L_n, \\
+T_g(N) &= C_g + N \cdot L_g, \\
+\Delta(N) &= T_n(N) - T_g(N) = N(L_n - L_g) - C_g.
+\end{align}
+CUDA Graph execution is beneficial if and only if $\Delta(N) > 0$, yielding the empirical break-even repetition count $N^* = C_g / (L_n - L_g)$ when $L_n > L_g$. Selecting CUDA Graphs based solely on $L_g < L_n$ ignores $C_g$ and $N$, causing harmful slowdowns whenever $N < N^*$.
+
+\section{Proposed V5 Framework}
+Fig.~\ref{fig:arch} illustrates the 10-stage V5 architecture, and Fig.~\ref{fig:flow} shows the conservative decision flow.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig01_v5_architecture.png}
+    \caption{V5 confidence-aware, hardware-specific adaptive CUDA execution architecture (10 stages).}
+    \label{fig:arch}
+\end{figure*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig02_decision_flowchart.png}
+    \caption{V5 conservative adaptive decision and fallback flowchart.}
+    \label{fig:flow}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Hardware Fingerprinting:} Captures GPU name, compute capability, total VRAM, driver version, CUDA runtime, and PyTorch version, verifying native hardware match (\texttt{EXACT\_NATIVE}) versus cross-GPU transfer.
+    \item \textbf{Workload Identification:} Extracts canonical workload family, model signature, architecture variant, batch size $B$, input shape, parameter count, and expected replays $N$.
+    \item \textbf{Compatibility Checking:} Verifies static-shape and CUDA Graph capture eligibility before planning.
+    \item \textbf{Hardware-Specific Calibration:} Loads a frozen, SHA-256-verified schema-v2 profile containing $D_{\text{fit}}$ anchors and $D_{\text{res}}$ out-of-sample residual distributions.
+    \item \textbf{Latency Prediction:} Computes point estimates $(\hat{L}_n, \hat{L}_g, \hat{C}_g)$ via exact anchor lookup or linear batch interpolation within the anchored span $[1, 64]$.
+    \item \textbf{Residual-Based Uncertainty Estimation:} Applies component-wise split-conformal expansion factors to produce lower and upper bounds.
+    \item \textbf{Confidence Estimation:} Assigns \texttt{HIGH}, \texttt{MEDIUM}, or \texttt{LOW} confidence.
+    \item \textbf{Adaptive Decision Engine:} Evaluates the conservative cost dominance inequality only when confidence is \texttt{HIGH}.
+    \item \textbf{Controlled Execution:} Runs CUDA Graph replay only if one-time eager-versus-graph output validation (\texttt{rtol}=$10^{-4}$, \texttt{atol}=$10^{-5}$) has passed; otherwise falls back safely to Normal CUDA.
+    \item \textbf{Explainability and Logging:} Locks pre-timing decisions and emits structured audit records.
+\end{enumerate}
+
+\section{Mathematical Foundation}
+\subsection{End-to-End Cost and Predicted Benefit}
+Using point predictions $(\hat{L}_n, \hat{L}_g, \hat{C}_g)$, predicted end-to-end costs are $\hat{T}_n(N) = N \hat{L}_n$ and $\hat{T}_g(N) = \hat{C}_g + N \hat{L}_g$, with predicted benefit $\hat{\Delta}(N) = \hat{T}_n(N) - \hat{T}_g(N)$.
+
+\subsection{Log-Space Residuals and Split-Conformal Quantiles}
+For each measurement component $c \in \{\text{normal\_per\_replay}, \text{graph\_per\_replay}, \text{graph\_capture\_setup}\}$, V5 models multiplicative prediction error using log-space residuals on $n$ independent out-of-sample observations from $D_{\text{res}}$:
+\begin{equation}
+r_i^{(c)} = \ln\!\left(\frac{y_i^{(c)}}{\hat{y}_i^{(c)}}\right), \quad i = 1, \dots, n.
+\end{equation}
+Let $|r|_{(1)}^{(c)} \le \dots \le |r|_{(n)}^{(c)}$ be the ascending order statistics of $|r_i^{(c)}|$. For target marginal coverage $1 - \alpha = 0.90$, the finite-sample split-conformal rank is~\cite{lei2018distribution}:
+\begin{equation}
+k = \lceil (n + 1) \times 0.90 \rceil, \qquad q^{(c)} = |r|_{(k)}^{(c)}, \qquad F^{(c)} = \exp(q^{(c)}).
+\end{equation}
+At the required minimum sample size $N_{\min} = 30$, $k = 28$ (0-indexed position 27). If $n < 30$ or $k > n$, V5 refuses to clamp $k$ and marks the interval invalid (\texttt{LOW} confidence). Valid multiplicative prediction intervals are:
+\begin{equation}
+\left[\hat{y}_c^-, \ \hat{y}_c^+\right] = \left[\frac{\hat{y}_c}{F^{(c)}}, \ \hat{y}_c \cdot F^{(c)}\right].
+\end{equation}
+
+\subsection{Conservative Decision Rule and Confidence Gating}
+Total-cost bounds are aggregated conservatively as:
+\begin{equation}
+T_{n,\text{lower}}(N) = N \cdot \hat{L}_n^-, \qquad T_{g,\text{upper}}(N) = \hat{C}_g^+ + N \cdot \hat{L}_g^+,
+\end{equation}
+with a 5\% relative safety margin $M(N) = 0.05 \cdot T_{n,\text{lower}}(N)$. CUDA Graph execution is selected \textbf{only if} confidence is \texttt{HIGH} and:
+\begin{equation}
+T_{g,\text{upper}}(N) + M(N) < T_{n,\text{lower}}(N).
+\end{equation}
+Confidence is \texttt{HIGH} only when hardware matches natively (\texttt{EXACT\_NATIVE}), the architecture and batch size lie within the validated calibrated range (no extrapolation), and all three component intervals satisfy $n \ge 30$. Transferred profiles are capped at \texttt{MEDIUM} and, along with all \texttt{LOW} cases (e.g., extrapolated $B=128$), deterministically fall back to Normal CUDA. Importantly, three component-wise marginal 90\% intervals do \textbf{not} guarantee 90\% simultaneous joint coverage (Bonferroni lower bound $\ge 70\%$ under exchangeability), and locally pooled batch-range residuals do not guarantee conditional 90\% coverage at every intermediate batch size.
+
+\section{Experimental Methodology}
+\textbf{Hardware and Software.} Experiments were conducted independently on two Windows~11 machines: (1) NVIDIA GeForce RTX 2050 (Ampere, CC~8.6, 4096~MiB VRAM, Driver~581.29, Python~3.14.7) and (2) NVIDIA GeForce RTX 5060 Ti (Blackwell, CC~12.0, 16311~MiB VRAM, Driver~610.88, Python~3.12.10), both running PyTorch~2.14.1+cu130 and CUDA~13.0 (Table~\ref{tab:hw}).
+
+\begin{table}[t]
+\centering
+\caption{Hardware and Software Environments}
+\label{tab:hw}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property & RTX 2050 & RTX 5060 Ti \\
+\midrule
+Architecture / CC & Ampere / 8.6 & Blackwell / 12.0 \\
+Total VRAM & 4096 MiB & 16311 MiB \\
+NVIDIA Driver & 581.29 & 610.88 \\
+CUDA / PyTorch & 13.0 / 2.14.1+cu130 & 13.0 / 2.14.1+cu130 \\
+Python / OS & 3.14.7 / Win 11 & 3.12.10 / Win 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Workloads and Disjoint Partitions.} Three baseline PyTorch models were evaluated with synthetic inputs: \texttt{mlp\_baseline} (793,098 parameters, input $[B, 512]$), \texttt{cnn\_baseline} (102,154 parameters, input $[B, 3, 32, 32]$), and \texttt{transformer\_baseline} (402,698 parameters, input $[B, 64]$). On each GPU independently, the \texttt{exact\_per\_batch} calibration matrix comprised 405 configurations (2,835 trials): $D_{\text{fit}}$ (9 anchors: 3~archs $\times B \in \{1,16,64\}$ at $N=100$), $D_{\text{res}}$ exact-batch (270 configs: 3~archs $\times \{1,16,64\} \times 10\ N \times 3$ rounds = 30 obs/group), $D_{\text{res}}$ locally pooled \texttt{interp\_1\_64} (90 configs: 3~archs $\times B \in \{2,6,8,12,24,48\} \times N \in \{1,10,20,100,1000\}$ = 30 obs/group), and strictly held-out $D_{\text{eval}}$ (36 configs: 3~archs $\times B \in \{4,32,128\} \times N \in \{1,10,100,1000\}$, 252 trials).
+
+\textbf{Measurement and Integrity.} Each configuration used 50 warmup iterations, 3 post-capture warmup replays, and 7 alternating trials (\texttt{normal->graph} / \texttt{graph->normal}) under \texttt{symmetric\_no\_clone} semantics. All 36 $D_{\text{eval}}$ decisions were locked prior to GPU timing, output equivalence passed 9/9 pairs per GPU (\texttt{max\_abs\_diff}=0.0), and zero $D_{\text{eval}}$ overlap with $D_{\text{fit}}/D_{\text{res}}$ was verified via SHA-256 manifests. Raw latency distributions were never merged across GPUs.
+
+\section{Experimental Results}
+Table~\ref{tab:eval} summarizes the independently recalculated held-out $D_{\text{eval}}$ metrics for both GPUs, and Figs.~\ref{fig:e2e_2050}--\ref{fig:acc_5060} illustrate end-to-end latency and per-architecture accuracy.
+
+\begin{table*}[t]
+\centering
+\caption{Independently Recalculated Held-Out $D_{\text{eval}}$ Results ($n=36$ Configurations, 252 Trials per GPU)}
+\label{tab:eval}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & RTX 2050 (4 GB) & RTX 5060 Ti (16 GB) \\
+\midrule
+Decision Accuracy & 26 / 36 (72.22\%) & 24 / 36 (66.67\%) \\
+Correct Graph / Correct Normal & 9 / 17 & 10 / 14 \\
+Harmful Graph Selections & \textbf{0 (0.00\%)} & \textbf{0 (0.00\%)} \\
+Conservative Normal Selections & 10 (6 HIGH, 4 LOW) & 12 (6 HIGH, 6 LOW) \\
+Graph Selection Rate / Actual Win Rate & 25.00\% / 52.78\% & 27.78\% / 61.11\% \\
+Total / Mean Regret (ms) & 1309.8393 / 36.3844 & 217.3509 / 6.0375 \\
+Maximum Regret (ms) & 638.8130 (\texttt{cnn B=32 N=1000}) & 59.4553 (\texttt{mlp B=128 N=1000}) \\
+Mean / Median Normalized Regret & 26.04\% / 0.00\% & 23.62\% / 0.00\% \\
+Confidence Counts (HIGH / MED / LOW) & 24 / 0 / 12 & 24 / 0 / 12 \\
+Overall Coverage (Normal / Graph E2E / Joint) & 27.78\% / 63.89\% / 27.78\% & 52.78\% / 66.67\% / 52.78\% \\
+HIGH Coverage (Normal / Graph E2E / Joint) & 41.67\% / 95.83\% / 41.67\% & 79.17\% / 100.00\% / 79.17\% \\
+Output Equivalence / Failures / OOMs & 9/9 Pass / 0 / 0 & 9/9 Pass / 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig03a_rtx2050_e2e_latency.png}
+    \caption{RTX 2050 Normal CUDA vs.\ CUDA Graph end-to-end latency at $N=100$.}
+    \label{fig:e2e_2050}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig03b_rtx5060ti_e2e_latency.png}
+    \caption{RTX 5060 Ti Normal CUDA vs.\ CUDA Graph end-to-end latency at $N=100$.}
+    \label{fig:e2e_5060}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig04_rtx2050_accuracy.png}
+    \caption{RTX 2050 held-out $D_{\text{eval}}$ decision accuracy by architecture.}
+    \label{fig:acc_2050}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig05_rtx5060ti_accuracy.png}
+    \caption{RTX 5060 Ti held-out $D_{\text{eval}}$ decision accuracy by architecture.}
+    \label{fig:acc_5060}
+\end{figure}
+
+\textbf{RTX 2050 Results.} V5 achieved 72.22\% accuracy (26/36), 0 harmful Graph selections, and 10 conservative Normal selections. Graph speedup reached 10.261$\times$ (\texttt{cnn\_baseline}, $B=4, N=100$) and 9.728$\times$ (\texttt{mlp\_baseline}, $B=4, N=1000$). However, Normal interval coverage was low at 27.78\% overall (41.67\% on \texttt{HIGH}), while Graph E2E coverage reached 63.89\% overall (95.83\% on \texttt{HIGH}). Maximum regret (638.8130~ms) occurred on \texttt{cnn\_baseline} ($B=32, N=1000$, \texttt{HIGH}) due to conservative safety-margin rejection of a 1.701$\times$ speedup.
+
+\textbf{RTX 5060 Ti Results.} V5 achieved 66.67\% accuracy (24/36), 0 harmful Graph selections, and 12 conservative Normal selections. Total regret was 217.3509~ms, of which 175.2174~ms (80.6\%) stemmed from the 6 beneficial $B=128$ configurations gated by \texttt{LOW}-confidence extrapolation fallback. \texttt{HIGH}-confidence coverage was 79.17\% (19/24) for Normal CUDA, 100.00\% (24/24) for Graph E2E, and 79.17\% (19/24) jointly.
+
+\section{Cross-GPU Comparative Analysis}
+\textbf{Decision Quality and Why Accuracy Alone Is Insufficient.} Both GPUs achieved 0/36 harmful Graph selections (Fig.~\ref{fig:harm}). RTX 2050's higher classification accuracy (72.22\% vs.\ 66.67\%) does not indicate tighter uncertainty calibration; rather, compute-bound saturation of \texttt{cnn\_baseline} and \texttt{transformer\_baseline} at $B=128$ on RTX 2050 rendered \texttt{LOW}-confidence Normal fallback oracle-optimal on 8/12 $B=128$ configs (vs.\ 6/12 on RTX 5060 Ti).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig06_harmful_vs_conservative.png}
+    \caption{Cross-GPU decision outcomes showing zero harmful Graph selections on both GPUs.}
+    \label{fig:harm}
+\end{figure}
+
+\textbf{Normalized Regret.} Comparing absolute millisecond regret across GPUs conflates hardware speed with selector quality. Using $\text{normalized\_regret} = \text{regret} / \min(T_n, T_g)$ (Fig.~\ref{fig:normreg}), RTX 2050 and RTX 5060 Ti exhibit closely aligned mean normalized regret (\textbf{26.04\%} vs.\ \textbf{23.62\%}) and identical \textbf{0.00\%} median normalized regret. On \texttt{HIGH}-confidence configurations, RTX 2050 had lower mean normalized regret (16.49\% vs.\ 27.55%), whereas on \texttt{LOW}-confidence $B=128$, RTX 2050 incurred higher normalized regret (45.14\% vs.\ 15.76%) due to \texttt{mlp\_baseline} ($B=128, N=1000$, 294.56\%).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig07_normalized_regret.png}
+    \caption{Cross-GPU normalized regret comparison (mean and median across subsets).}
+    \label{fig:normreg}
+\end{figure}
+
+\textbf{Confidence and Interval Coverage.} Both GPUs exhibited identical confidence distributions (24 \texttt{HIGH}, 0 \texttt{MEDIUM}, 12 \texttt{LOW}, Fig.~\ref{fig:conf}). While Graph E2E \texttt{HIGH} coverage met or exceeded 90\% on both GPUs (95.83\% and 100.00\%, Fig.~\ref{fig:cov}), Normal \texttt{HIGH} coverage fell short (41.67\% vs.\ 79.17%), primarily due to single-round $D_{\text{fit}}$ anchor over-prediction on RTX 2050 propagating into linear batch interpolation.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig08_confidence_distribution.png}
+    \caption{Cross-GPU confidence distribution ($24$ \texttt{HIGH}, $0$ \texttt{MEDIUM}, $12$ \texttt{LOW}).}
+    \label{fig:conf}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig09_high_interval_coverage.png}
+    \caption{Cross-GPU \texttt{HIGH}-confidence split-conformal interval coverage ($n=24$).}
+    \label{fig:cov}
+\end{figure}
+
+\textbf{Workload-Specific Behavior.} Fig.~\ref{fig:wl} compares Graph selection and actual win rates across workloads. On both GPUs, small-batch \texttt{mlp\_baseline} and \texttt{cnn\_baseline} ($B=4$, $N \ge 10$) consistently benefited from Graph replay, while $N=1$ always favored Normal CUDA. On RTX 2050, \texttt{transformer\_baseline} became compute-bound at $B=32$ and $B=128$ (0.989$\times$--1.021$\times$), yielding 91.67\% accuracy and 0.17\% mean normalized regret, whereas on RTX 5060 Ti it remained launch-bound longer (66.67\% Graph win rate).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig10_workload_comparison.png}
+    \caption{Cross-GPU Graph selection rate versus actual Graph win rate by workload family.}
+    \label{fig:wl}
+\end{figure}
+
+\section{Discussion and Limitations}
+We candidly note several limitations: (1)~only two GPU models and 36 held-out configurations per GPU were evaluated; (2)~Normal CUDA \texttt{HIGH} interval coverage (41.67\% on RTX 2050, 79.17\% on RTX 5060 Ti) fell below the 90\% nominal target, demonstrating that locally pooled residuals and single-round $D_{\text{fit}}$ anchors can under-cover at intermediate batches; (3)~conservative gating missed beneficial Graph runs (10 on RTX 2050, 12 on RTX 5060 Ti); (4)~unseen architectures and extrapolated batches ($B=128$) always fall back to Normal CUDA; (5)~two original college-PC scratch scripts (\texttt{run\_stage4c3\_deval.py} and \texttt{generate\_stage4c4\_analysis.py}) were absent from the synced workspace, though all raw CSVs, profiles, manifests, and 15 PNGs were verified; and (6)~empirical 0/36 harmful selections do not constitute a formal zero-risk guarantee for unseen workloads.
+
+\section{Conclusion and Future Work}
+The V5 confidence-aware adaptive framework eliminated harmful CUDA Graph selections across both RTX 2050 (0/36) and RTX 5060 Ti (0/36) while achieving comparable normalized regret (26.04\% vs.\ 23.62\% mean, 0.00\% median). Hardware differences significantly shift launch-bound vs.\ compute-bound regimes, confirming the necessity of hardware-specific calibration. Future work includes multi-round $D_{\text{fit}}$ anchoring, replay-regime-separated residual calibration to improve Normal interval coverage, broader GPU and workload family coverage, larger held-out evaluation sets, and online adaptation using strictly separated calibration partitions.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

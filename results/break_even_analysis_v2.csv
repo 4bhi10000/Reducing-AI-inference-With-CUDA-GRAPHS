@@ -1,0 +1,6 @@
+batch_size,normal_fitted_ms_per_repetition,graph_fitted_ms_per_repetition,graph_preparation_median_ms,estimated_break_even_repetitions,interpretation
+1,0.631294232921544,0.04266696302401345,3.5465999999360065,6.82635177029189,Estimated from linear fit to measured wall-clock totals
+16,0.7159619942461924,0.06166279767945082,4.1546000002199435,5.525195686361439,Estimated from linear fit to measured wall-clock totals
+64,0.7084633349054598,0.101394637686016,3.9671000004091184,11.589888859155408,Estimated from linear fit to measured wall-clock totals
+256,0.7176407239553295,0.1854404567875173,3.7352999997892766,6.088664589226414,Estimated from linear fit to measured wall-clock totals
+1024,0.6004709189286337,0.5799024859917791,3.8466000005428214,253.09182687913776,Estimated from linear fit to measured wall-clock totals

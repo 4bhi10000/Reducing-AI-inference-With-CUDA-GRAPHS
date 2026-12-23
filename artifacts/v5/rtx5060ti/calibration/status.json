@@ -1,0 +1,8 @@
+{
+  "state": "COMPLETE",
+  "completed_utc": "2026-12-20T04:19:06.251283+00:00",
+  "mode": "exact_per_batch",
+  "expected_configs": 405,
+  "completed_configs": 405,
+  "raw_trials_sha256": "33E3F3903035111F528526614AA23AD7762473A00F772B304B3D917CB4F8C0EE"
+}

@@ -1,0 +1,26 @@
+{
+  "generalized": {
+    "samples": 99,
+    "temp_min_c": 52.0,
+    "temp_max_c": 75.0,
+    "temp_mean_c": 63.666666666666664,
+    "mem_used_min_mib": 1016.0,
+    "mem_used_max_mib": 1991.0,
+    "util_gpu_mean_pct": 64.96969696969697,
+    "util_gpu_max_pct": 100.0,
+    "power_mean_w": 116.39343434343435,
+    "power_max_w": 181.17
+  },
+  "extended": {
+    "samples": 213,
+    "temp_min_c": 50.0,
+    "temp_max_c": 74.0,
+    "temp_mean_c": 61.1924882629108,
+    "mem_used_min_mib": 972.0,
+    "mem_used_max_mib": 1857.0,
+    "util_gpu_mean_pct": 66.31924882629107,
+    "util_gpu_max_pct": 100.0,
+    "power_mean_w": 107.07361502347418,
+    "power_max_w": 182.28
+  }
+}
