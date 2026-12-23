@@ -2,7 +2,7 @@
 
 ### An Intelligent Framework for Selecting Between Normal CUDA Execution and CUDA Graph Replay for AI Inference
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.14-blue?logo=python](https://img.shields.io/badge/Python-3.14-blue?logo=python)" alt="Python"/>   \<img src="[https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch](https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch)" alt="PyTorch"/>   \<img src="[https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia](https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia)" alt="CUDA"/>   \<img src="[https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)" alt="Windows"/>   \<img src="[https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit)" alt="Streamlit"/> \</p>
+<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.14-blue?logo=python](https://img.shields.io/badge/Python-3.14-blue?logo=python)" alt="Python"/>   \<img src="[https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch](https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C?logo=pytorch)" alt="PyTorch"/>   \<img src="[https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia](https://img.shields.io/badge/CUDA-13.0-76B900?logo=nvidia)" alt="CUDA"/>   \<img src="[https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)" alt="Windows"/>   \<img src="[https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit)" alt="Streamlit"/> \</p>
 
 ---
 
